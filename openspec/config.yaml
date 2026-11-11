@@ -1,0 +1,55 @@
+schema: spec-driven
+
+context: |
+  Proyecto: fin-elements — librería open source de Web Components para UI financiera/bancaria
+  (montos, cuentas, movimientos, OTP, pasos de flujo). Es portafolio público de un desarrollador
+  Front-end que se postula a un rol Cells (BBVA): cada cambio debe demostrar buenas prácticas
+  reales, no demos desechables.
+  Consumidor principal: la app hermana ../cells-wallet (Open Cells). Los componentes deben
+  funcionar sin framework, en cualquier página HTML y dentro de Open Cells.
+
+  Stack obligatorio:
+  - Lit 3 (LitElement) en JavaScript moderno (ES2022, módulos ESM) con JSDoc para tipos públicos.
+    Sin TypeScript en el código fuente (refleja el estilo JS Vanilla/ES6 de Cells).
+  - Web Components estándar: Shadow DOM, Custom Elements con prefijo `fin-`, eventos
+    personalizados con prefijo `fin-` (bubbles + composed), slots y CSS parts documentados.
+  - Estilos: tokens de diseño en Sass (SCSS) compilados a CSS custom properties `--fin-*`;
+    los componentes consumen solo custom properties (tematizables desde fuera).
+  - Build: Vite en modo librería. Documentación: Storybook (web-components-vite).
+  - Pruebas unitarias: Vitest (API compatible con Jest) en modo navegador o happy-dom,
+    con @open-wc/testing o utilidades equivalentes. Pruebas de interacción en Storybook opcionales.
+  - Calidad: ESLint + Prettier, Conventional Commits.
+  - CI: GitHub Actions (lint, test, build en cada PR; deploy de Storybook a GitHub Pages en main).
+  - Flujo de ramas Gitflow: main (releases), develop (integración), feature/*, release/*, hotfix/*.
+
+  Restricciones de dominio:
+  - Formato de moneda y fechas con Intl (locale por defecto es-CO, moneda COP; configurable).
+  - Accesibilidad WCAG 2.1 AA: roles/aria, navegación por teclado, foco visible, contraste.
+  - Datos sensibles (número de cuenta, saldo) enmascarados por defecto.
+  - Sin dependencias de runtime aparte de Lit.
+
+  Idioma: artefactos de OpenSpec en español; código, nombres de API, commits y README en inglés.
+
+rules:
+  proposal:
+    - Indicar siempre qué queda fuera de alcance
+    - Relacionar el cambio con al menos un requisito de la oferta (Cells/Web Components, ES6, Sass, testing, CI, Gitflow)
+  specs:
+    - Escribir escenarios en formato Given/When/Then (WHEN/THEN) verificables por pruebas automatizadas
+    - Para cada componente especificar API pública (propiedades, atributos, eventos, slots, CSS parts) y comportamiento de accesibilidad
+  design:
+    - Justificar decisiones que se desvíen del stack obligatorio
+  tasks:
+    - Tareas de máximo 2 horas cada una
+    - Cada componente incluye tareas de pruebas unitarias y de story en Storybook
+    - La última tarea de cada cambio verifica lint, pruebas y build en verde
+
+operations:
+  apply:
+    guidance:
+      - Trabajar en una rama feature/<nombre-del-cambio> creada desde develop
+      - No añadir dependencias de runtime sin justificarlo en design.md
+      - Ejecutar lint y pruebas antes de marcar tareas como completadas
+  archive:
+    guidance:
+      - Resumir lo entregado y las pruebas que lo cubren antes de archivar
