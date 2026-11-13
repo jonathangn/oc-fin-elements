@@ -18,7 +18,9 @@ context: |
     los componentes consumen solo custom properties (tematizables desde fuera).
   - Build: Vite en modo librería. Documentación: Storybook (web-components-vite).
   - Pruebas unitarias: Vitest (API compatible con Jest) en modo navegador o happy-dom,
-    con @open-wc/testing o utilidades equivalentes. Pruebas de interacción en Storybook opcionales.
+    con la API nativa de Vitest y APIs del DOM (@open-wc/testing no es compatible con Vitest).
+    Pruebas de interacción en Storybook opcionales.
+  - Gestor de paquetes: pnpm (lockfile `pnpm-lock.yaml`); todos los comandos usan `pnpm`.
   - Calidad: ESLint + Prettier, Conventional Commits.
   - CI: GitHub Actions (lint, test, build en cada PR; deploy de Storybook a GitHub Pages en main).
   - Flujo de ramas Gitflow: main (releases), develop (integración), feature/*, release/*, hotfix/*.

@@ -7,7 +7,7 @@ Garantizar calidad reproducible mediante lint, formato, pruebas unitarias, conve
 ## ADDED Requirements
 
 ### Requirement: Lint y formato
-El proyecto SHALL exponer `npm run lint` y `npm run format:check`, y ambos MUST fallar con código distinto de 0 ante infracciones.
+El proyecto SHALL exponer `pnpm run lint` y `pnpm run format:check`, y ambos MUST fallar con código distinto de 0 ante infracciones.
 
 #### Scenario: Código con infracción
 - **WHEN** un archivo de `src/` incumple una regla de lint o de formato
@@ -18,14 +18,14 @@ El proyecto SHALL exponer `npm run lint` y `npm run format:check`, y ambos MUST 
 - **THEN** ambos comandos terminan con código 0
 
 ### Requirement: Pruebas unitarias de componentes
-El proyecto SHALL ejecutar con `npm test` pruebas `*.test.js` que monten custom elements en un entorno de DOM y MUST reportar cobertura con `npm run test:coverage`.
+El proyecto SHALL ejecutar con `pnpm test` pruebas `*.test.js` que monten custom elements en un entorno de DOM y MUST reportar cobertura con `pnpm run test:coverage`.
 
 #### Scenario: Prueba de humo del andamiaje
-- **WHEN** se ejecuta `npm test`
+- **WHEN** se ejecuta `pnpm test`
 - **THEN** una prueba monta un elemento de ejemplo, verifica que su Shadow DOM se renderiza y pasa
 
 #### Scenario: Reporte de cobertura
-- **WHEN** se ejecuta `npm run test:coverage`
+- **WHEN** se ejecuta `pnpm run test:coverage`
 - **THEN** se genera un reporte en `coverage/`
 
 ### Requirement: Conventional Commits

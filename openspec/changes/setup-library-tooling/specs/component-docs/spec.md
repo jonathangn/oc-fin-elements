@@ -7,10 +7,10 @@ Documentar los componentes con Storybook como catálogo vivo, con una convenció
 ## ADDED Requirements
 
 ### Requirement: Catálogo Storybook ejecutable
-El sistema SHALL ofrecer `npm run storybook` para desarrollo y `npm run build-storybook` para generar un sitio estático.
+El sistema SHALL ofrecer `pnpm run storybook` para desarrollo y `pnpm run build-storybook` para generar un sitio estático.
 
 #### Scenario: Build estático de Storybook
-- **WHEN** se ejecuta `npm run build-storybook`
+- **WHEN** se ejecuta `pnpm run build-storybook`
 - **THEN** el comando termina con código 0 y genera `storybook-static/` con el índice de stories
 
 ### Requirement: Convención de stories

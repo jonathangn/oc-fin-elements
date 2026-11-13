@@ -7,10 +7,10 @@ Define cómo se empaqueta y consume la librería fin-elements: un build ESM que 
 ## ADDED Requirements
 
 ### Requirement: Build de librería ESM
-El sistema SHALL generar con `npm run build` un directorio `dist/` con módulos ESM y el CSS de tokens, sin errores ni advertencias de build.
+El sistema SHALL generar con `pnpm run build` un directorio `dist/` con módulos ESM y el CSS de tokens, sin errores ni advertencias de build.
 
 #### Scenario: Build exitoso
-- **WHEN** se ejecuta `npm run build` en un checkout limpio tras `npm ci`
+- **WHEN** se ejecuta `pnpm run build` en un checkout limpio tras `pnpm install --frozen-lockfile`
 - **THEN** el comando termina con código 0
 - **AND** `dist/` contiene el bundle ESM de la librería y el archivo CSS de tokens
 
@@ -55,4 +55,4 @@ El proyecto SHALL declarar la versión de Node soportada (`.nvmrc` y `engines`) 
 
 #### Scenario: Versión de Node consistente
 - **WHEN** CI y el entorno local usan la versión indicada en `.nvmrc`
-- **THEN** `npm ci` y `npm run build` producen el mismo resultado
+- **THEN** `pnpm install --frozen-lockfile` y `pnpm run build` producen el mismo resultado

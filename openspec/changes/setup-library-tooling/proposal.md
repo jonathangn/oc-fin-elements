@@ -8,7 +8,8 @@ fin-elements no tiene todavía código ni herramientas: sin una base de build, t
 - Punto de entrada `src/index.js` que registra/exporta componentes, y exports por componente (`fin-ui/fin-<name>`) bajo el paquete npm `fin-ui`, con el CSS de tokens publicado aparte.
 - Tokens de diseño en Sass (`src/styles/tokens/*.scss`) compilados a CSS custom properties `--fin-*` en dos capas (primitivos y semánticos), con temas claro y oscuro (`data-fin-theme` y `prefers-color-scheme`) y tokens de feedback (hint, error, éxito, deshabilitado), todos sobrescribibles por el proyecto consumidor.
 - Storybook (web-components-vite) con plantilla de story, documentación de API pública (propiedades, eventos, slots, CSS parts, claves i18n) y controles globales de tema e idioma.
-- Vitest con utilidades de @open-wc/testing y una prueba de humo del andamiaje.
+- Vitest en modo navegador (Chromium) con su API nativa y una prueba de humo del andamiaje.
+- pnpm como gestor de paquetes, con lockfile `pnpm-lock.yaml`.
 - ESLint + Prettier, `.editorconfig` existente respetado, commitlint para Conventional Commits y hooks de git ligeros.
 - GitHub Actions: workflow de CI (lint, test, build en cada PR) y workflow de deploy de Storybook a GitHub Pages en `main`.
 - README en inglés con instrucciones de desarrollo, flujo Gitflow y convención de commits.
@@ -28,7 +29,7 @@ fin-elements no tiene todavía código ni herramientas: sin una base de build, t
 
 - Archivos nuevos en la raíz: `package.json`, `vite.config.js`, `vitest.config.js`, configs de ESLint/Prettier/commitlint, `.storybook/`, `.github/workflows/`, `README.md`.
 - Código nuevo: `src/index.js` y `src/styles/tokens/*.scss`; la prueba de humo define su propio elemento inline, sin publicar componentes de ejemplo.
-- Dependencias: runtime `lit`; dev: vite, sass, storybook (+ addon-a11y), vitest (modo navegador con Playwright), @open-wc/testing, custom-elements-manifest analyzer, eslint y plugins, prettier, commitlint, husky, lint-staged (todas de desarrollo).
+- Dependencias: runtime `lit`; dev: vite, sass, storybook (+ addon-a11y), vitest (modo navegador con @vitest/browser-playwright), custom-elements-manifest analyzer, eslint y plugins, prettier, commitlint, husky, lint-staged (todas de desarrollo).
 - Requisitos de la oferta cubiertos: Web Components, ES6, Sass, testing unitario, CI, Gitflow.
 
 ## Fuera de alcance

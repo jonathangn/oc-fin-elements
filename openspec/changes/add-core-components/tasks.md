@@ -15,7 +15,7 @@
 - [ ] 2.4 Implementar validación con `setValidity` (requerido, mayor que cero, `min`, `max`), mensajes traducidos tras `blur` y prioridad del `error` del consumidor, con claves `fin-amount-input.*` en `es` y `en`; verificar con pruebas de cada error, corrección, idioma `en` y paridad de `locales.json`
 - [ ] 2.5 Implementar eventos `fin-input`/`fin-change` con `value` y `numericValue`, `valueAsNumber`, reformateo al cambiar `locale` o `currency`, y participación en `FormData`/`reset`; verificar con pruebas de cada comportamiento
 - [ ] 2.6 Añadir la descripción accesible de la moneda con `Intl.DisplayNames` y respaldo al código; verificar con una prueba del texto en `aria-describedby` y axe sin violaciones en tema claro y oscuro
-- [ ] 2.7 Story `fin-amount-input.stories.js` (COP, USD, min/max, hint, error, deshabilitado, tema oscuro, idioma) con JSDoc de API pública; verificar `npm run build-storybook`
+- [ ] 2.7 Story `fin-amount-input.stories.js` (COP, USD, min/max, hint, error, deshabilitado, tema oscuro, idioma) con JSDoc de API pública; verificar `pnpm run build-storybook`
 
 ## 3. fin-account-card
 
@@ -25,14 +25,14 @@
 - [ ] 3.4 Implementar el modo `selectable` con botón extendido, `aria-pressed`, `fin-selected-change` y selección controlada, sin controles anidados; verificar con pruebas de teclado, de revelar sin seleccionar y de asignar `selected` por propiedad
 - [ ] 3.5 Implementar `loading` (esqueleto, `aria-busy`, controles inactivos) y nombre accesible resumido sin revelar el saldo oculto; verificar con pruebas de ambos estados y del texto anunciado
 - [ ] 3.6 Estilos con tokens semánticos, foco visible y responsive móvil; verificar con prueba de contraste en estados oculto, visible y seleccionado en ambos temas, y axe sin violaciones
-- [ ] 3.7 Story `fin-account-card.stories.js` (tipos, saldo oculto/visible/negativo, seleccionable con patrón de exclusividad del consumidor, carga, tema oscuro, idioma) con JSDoc de API pública; verificar `npm run build-storybook`
+- [ ] 3.7 Story `fin-account-card.stories.js` (tipos, saldo oculto/visible/negativo, seleccionable con patrón de exclusividad del consumidor, carga, tema oscuro, idioma) con JSDoc de API pública; verificar `pnpm run build-storybook`
 
 ## 4. Integración
 
 - [ ] 4.1 Registrar ambos componentes en `src/index.js` y como exports por componente, y regenerar `locales.json`; verificar con una prueba que importa el punto de entrada y comprueba `customElements.get` de los dos tags y con la prueba de paridad de claves
 - [ ] 4.2 Actualizar `README.md` y `docs/open-cells.md` con el uso de ambos componentes (ejemplo de página que enlaza canales con `max`/`balance`); verificar que los ejemplos funcionan en `examples/index.html`
 - [ ] 4.3 Revisión manual en Safari iOS y Chrome Android (cursor, teclado numérico, pegado) y registro del resultado en el PR; verificar que no queda ningún caso abierto o que se documenta como limitación conocida
-- [ ] 4.4 Verificación final: ejecutar `npm run lint`, `npm run format:check`, `npm test`, `npm run build` y `npm run build-storybook`; verificar que todo termina en verde localmente y en GitHub Actions
+- [ ] 4.4 Verificación final: ejecutar `pnpm run lint`, `pnpm run format:check`, `pnpm test`, `pnpm run build` y `pnpm run build-storybook`; verificar que todo termina en verde localmente y en GitHub Actions
 
 ## Workflow follow-up
 

@@ -112,5 +112,5 @@ El paquete SHALL ofrecer un entry point `fin-ui/open-cells` que, al activarse, r
 El build SHALL generar `dist/locales/locales.json` con todas las claves de todos los componentes en el formato idioma → clave → texto que usa `@open-cells/localize`.
 
 #### Scenario: Archivo generado
-- **WHEN** se ejecuta `npm run build`
+- **WHEN** se ejecuta `pnpm run build`
 - **THEN** existe `dist/locales/locales.json` con las claves `fin-ui.*` de `es` y `en`
