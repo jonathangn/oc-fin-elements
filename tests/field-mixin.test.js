@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { LitElement, css, html } from 'lit';
+import { LitElement, css, html, render } from 'lit';
 import { FinFieldMixin, fieldStyles } from '../src/core/field/fin-field-mixin.js';
 import { FinMessages } from '../src/core/i18n/messages-controller.js';
 import { applyTheme, expectNoViolations, resetTheme } from './helpers/a11y.js';
@@ -264,5 +264,63 @@ describe('FinFieldMixin: appearance and accessibility', () => {
   it('shows the error with an icon, not only color', async () => {
     const el = await mount({ label: 'Correo', error: 'Correo no válido' });
     expect(el.shadowRoot.querySelector('.field-error-icon svg')).not.toBeNull();
+  });
+});
+
+describe('FinFieldMixin: slots', () => {
+  it('uses the label slot when the label property is absent', async () => {
+    const main = document.createElement('main');
+    document.body.appendChild(main);
+    render(
+      html`<fin-test-field><span slot="label">Etiqueta por slot</span></fin-test-field>`,
+      main
+    );
+    const el = main.querySelector('fin-test-field');
+    await el.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await el.updateComplete;
+
+    // Slotted nodes stay in the light DOM, so read the assigned nodes.
+    const slot = el.shadowRoot.querySelector('slot[name="label"]');
+    const assigned = slot.assignedNodes({ flatten: true });
+    expect(assigned.map((node) => node.textContent).join('')).toContain('Etiqueta por slot');
+    expect(el.textContent).toContain('Etiqueta por slot');
+  });
+
+  it('uses the hint slot and references it with aria-describedby', async () => {
+    const main = document.createElement('main');
+    document.body.appendChild(main);
+    render(
+      html`<fin-test-field label="Correo"><span slot="hint">Ayuda por slot</span></fin-test-field>`,
+      main
+    );
+    const el = main.querySelector('fin-test-field');
+    await el.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await el.updateComplete;
+
+    const hint = el.shadowRoot.querySelector('.field-hint');
+    expect(hint.hasAttribute('hidden')).toBe(false);
+    const slot = hint.querySelector('slot[name="hint"]');
+    const assigned = slot.assignedNodes({ flatten: true });
+    expect(assigned.map((node) => node.textContent).join('')).toContain('Ayuda por slot');
+    expect(el.shadowRoot.querySelector('input').getAttribute('aria-describedby')).toBe(hint.id);
+  });
+
+  it('renders content passed to the error slot', async () => {
+    const main = document.createElement('main');
+    document.body.appendChild(main);
+    render(
+      html`<fin-test-field label="Correo"
+        ><span slot="error">Error por slot</span></fin-test-field
+      >`,
+      main
+    );
+    const el = main.querySelector('fin-test-field');
+    await el.updateComplete;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await el.updateComplete;
+
+    expect(el.textContent).toContain('Error por slot');
   });
 });

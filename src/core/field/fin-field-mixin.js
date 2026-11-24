@@ -76,6 +76,16 @@ export function FinFieldMixin(Base) {
     }
 
     /**
+     * Whether each named slot has assigned content.
+     *
+     * @returns {Record<string, boolean>}
+     */
+    get slotPresence() {
+      this._slotPresence ??= { label: false, hint: false, error: false };
+      return this._slotPresence;
+    }
+
+    /**
      * Element internals, when the browser supports them.
      *
      * @returns {ElementInternals|null}
@@ -212,10 +222,14 @@ export function FinFieldMixin(Base) {
      */
     renderField(control) {
       const ids = this.fieldIds;
+      const slots = this.slotPresence;
+      const showError = this.hasError || Boolean(slots.error);
+      const showHint = !showError;
       return html`
         <div class="field" part="field">
           <label class="field-label" part="label" id=${ids.label} for=${ids.control}>
-            ${this.label ? html`${this.label}` : html`<slot name="label"></slot>`}
+            ${this.label ? html`${this.label}` : nothing}
+            <slot name="label" @slotchange=${this.handleFieldSlotChange}></slot>
             ${
               this.required
                 ? html`<span class="field-required" aria-hidden="true">*</span>
@@ -225,8 +239,9 @@ export function FinFieldMixin(Base) {
           </label>
           ${control}
           <div class="field-feedback">
-            <p class="field-hint" part="hint" id=${ids.hint} ?hidden=${this.hasError}>
-              ${this.hint ? html`${this.hint}` : html`<slot name="hint"></slot>`}
+            <p class="field-hint" part="hint" id=${ids.hint} ?hidden=${!showHint}>
+              ${this.hint ? html`${this.hint}` : nothing}
+              <slot name="hint" @slotchange=${this.handleFieldSlotChange}></slot>
             </p>
             <div
               class="field-live"
@@ -246,7 +261,7 @@ export function FinFieldMixin(Base) {
                   : nothing
               }
             </div>
-            <slot name="error"></slot>
+            <slot name="error" @slotchange=${this.handleFieldSlotChange}></slot>
           </div>
         </div>
       `;
