@@ -9,3 +9,4 @@ custom-elements.json
 .DS_Store
 .env*
 .tmp-run/
+fin-elements-*.tgz

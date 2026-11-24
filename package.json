@@ -6,12 +6,10 @@
   "engines": {
     "node": ">=24.0.0"
   },
-  "files": [
-    "dist",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE"
-  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": true,
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "exports": {
@@ -50,6 +48,12 @@
       "default": "./dist/fin-account-card.js"
     }
   },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build:tokens": "sass src/styles/tokens.scss dist/tokens.css --no-source-map",
     "build": "pnpm run build:tokens && pnpm run build:locales && vite build",
@@ -65,7 +69,10 @@
     "build:manifest": "cem analyze --globs \"src/components/**/*.js\" --exclude \"src/**/*.test.js\" --exclude \"src/**/*.stories.js\" --outdir .",
     "storybook": "pnpm run build:tokens && pnpm run build:manifest && storybook dev -p 6006",
     "build-storybook": "pnpm run build:tokens && pnpm run build:manifest && storybook build",
-    "build:locales": "node scripts/build-locales.js"
+    "build:locales": "node scripts/build-locales.js",
+    "test:ci": "vitest run --browser.headless",
+    "prepublishOnly": "pnpm run lint && pnpm run test && pnpm run build",
+    "pack:check": "pnpm pack --dry-run"
   },
   "dependencies": {
     "lit": "^3.2.1"
@@ -97,15 +104,6 @@
     "vite": "^8.3.7",
     "vitest": "^5.1.0"
   },
-  "keywords": [
-    "web-components",
-    "lit",
-    "fintech",
-    "banking-ui",
-    "cells"
-  ],
-  "license": "MIT",
-  "customElements": "custom-elements.json",
   "peerDependencies": {
     "@open-cells/localize": "^1.2.0"
   },
@@ -113,5 +111,26 @@
     "@open-cells/localize": {
       "optional": true
     }
-  }
+  },
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "lit",
+    "fintech",
+    "banking-ui",
+    "design-tokens",
+    "accessibility",
+    "open-cells"
+  ],
+  "author": "Jonathan G Nieto",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/open-cells/fin-elements.git"
+  },
+  "bugs": {
+    "url": "https://github.com/open-cells/fin-elements/issues"
+  },
+  "homepage": "https://github.com/open-cells/fin-elements#readme",
+  "customElements": "custom-elements.json"
 }
