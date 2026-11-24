@@ -30,29 +30,62 @@ function getComponentEntries() {
 }
 
 /**
- * Emits the framework-free example page into `dist/examples/` so `vite preview`
- * can serve it next to the built library. Asset paths are rewritten because the
- * page moves from the project root into the build output.
+ * Emits the framework-free example page into `dist/examples/`.
+ *
+ * The library build keeps `lit` external, so the built chunks cannot run in a
+ * plain browser without an import map. The example therefore gets its own
+ * self-contained bundle, built in a second pass with `lit` bundled in.
  * @returns {import('vite').Plugin}
  */
 function examplesPagePlugin() {
   let enabled = true;
+  let root = __dirname;
   return {
     name: 'fin-elements:examples-page',
     apply: 'build',
     configResolved(config) {
       // Storybook reuses this config; only the library build emits the example page.
       enabled = !config.build.outDir.includes('storybook-static');
+      root = config.root;
     },
-    generateBundle() {
+    async generateBundle() {
       if (!enabled) {
         return;
       }
-      const source = readFileSync(resolve(__dirname, 'examples/index.html'), 'utf8');
+      const { build } = await import('vite');
+      const bundle = await build({
+        root,
+        configFile: false,
+        logLevel: 'error',
+        build: {
+          write: false,
+          outDir: 'dist/examples',
+          emptyOutDir: false,
+          lib: {
+            entry: resolve(root, 'src/index.js'),
+            formats: ['es'],
+            fileName: () => 'fin-elements.js',
+          },
+          rollupOptions: { output: { entryFileNames: 'fin-elements.js' } },
+        },
+      });
+      const result = Array.isArray(bundle) ? bundle[0] : bundle;
+      for (const item of result.output) {
+        if (item.type === 'chunk' && item.isEntry) {
+          this.emitFile({
+            type: 'asset',
+            fileName: 'examples/fin-elements.js',
+            source: item.code,
+          });
+        }
+      }
+      const source = readFileSync(resolve(root, 'examples/index.html'), 'utf8');
       this.emitFile({
         type: 'asset',
         fileName: 'examples/index.html',
-        source: source.replaceAll('../dist/', '../'),
+        source: source
+          .replaceAll('../dist/', '../')
+          .replace("import '../index.js';", "import './fin-elements.js';"),
       });
     },
   };
@@ -68,12 +101,13 @@ export default defineConfig({
     lib: {
       entry: {
         index: resolve(__dirname, 'src/index.js'),
+        'open-cells': resolve(__dirname, 'src/open-cells/index.js'),
         ...getComponentEntries(),
       },
       formats: ['es'],
     },
     rollupOptions: {
-      external: [/^lit(\/.*)?$/],
+      external: [/^lit(\/.*)?$/, /^@open-cells\/localize$/],
       output: {
         entryFileNames: '[name].js',
         chunkFileNames: 'chunks/[name]-[hash].js',

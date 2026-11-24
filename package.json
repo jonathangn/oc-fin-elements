@@ -7,7 +7,10 @@
     "node": ">=24.0.0"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -17,9 +20,26 @@
       "default": "./dist/index.js"
     },
     "./tokens.css": "./dist/tokens.css",
-    "./fin-*": {
-      "import": "./dist/fin-*.js",
-      "default": "./dist/fin-*.js"
+    "./open-cells": {
+      "import": "./dist/open-cells.js",
+      "default": "./dist/open-cells.js"
+    },
+    "./locales.json": "./dist/locales/locales.json",
+    "./fin-button": {
+      "import": "./dist/fin-button.js",
+      "default": "./dist/fin-button.js"
+    },
+    "./fin-input": {
+      "import": "./dist/fin-input.js",
+      "default": "./dist/fin-input.js"
+    },
+    "./fin-select": {
+      "import": "./dist/fin-select.js",
+      "default": "./dist/fin-select.js"
+    },
+    "./fin-alert": {
+      "import": "./dist/fin-alert.js",
+      "default": "./dist/fin-alert.js"
     }
   },
   "scripts": {
@@ -47,6 +67,7 @@
     "@commitlint/config-conventional": "^21.2.4",
     "@custom-elements-manifest/analyzer": "0.11.0",
     "@eslint/js": "^10.0.1",
+    "@open-cells/localize": "^1.2.0",
     "@storybook/addon-a11y": "10.6.7",
     "@storybook/web-components-vite": "10.6.7",
     "@vitest/browser": "^5.1.0",
@@ -76,5 +97,13 @@
     "cells"
   ],
   "license": "MIT",
-  "customElements": "custom-elements.json"
+  "customElements": "custom-elements.json",
+  "peerDependencies": {
+    "@open-cells/localize": "^1.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@open-cells/localize": {
+      "optional": true
+    }
+  }
 }

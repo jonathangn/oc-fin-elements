@@ -1,6 +1,22 @@
 /**
- * fin-ui
+ * fin-elements
  * Open source Web Components library for banking/fintech UI.
+ *
+ * Importing this module registers every component. Individual components can be
+ * imported with tree shaking through their own entry points, e.g.
+ * `import 'fin-elements/fin-button'`.
  */
 
-// Export and register components here
+export { FinButton } from './components/fin-button/fin-button.js';
+export { FinInput } from './components/fin-input/fin-input.js';
+export { FinSelect } from './components/fin-select/fin-select.js';
+export { FinAlert } from './components/fin-alert/fin-alert.js';
+
+export { FinFieldMixin, fieldStyles } from './core/field/fin-field-mixin.js';
+export { FinMessages } from './core/i18n/messages-controller.js';
+export { getLang, resolveLang, observeLang } from './core/i18n/lang.js';
+export {
+  setMessageResolver,
+  getMessageResolver,
+  notifyMessagesChange,
+} from './core/i18n/resolver.js';
