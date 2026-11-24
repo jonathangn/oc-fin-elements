@@ -25,6 +25,16 @@ export {
   setFormatDefaults,
 } from './core/format/money.js';
 
+export {
+  dayKey,
+  formatDate,
+  formatSignedMoney,
+  formatTime,
+  groupLabel,
+  isCalendarDate,
+  setClock,
+} from './core/format/date.js';
+
 export { FinFieldMixin, fieldStyles } from './core/field/fin-field-mixin.js';
 export { FinMessages } from './core/i18n/messages-controller.js';
 export { getLang, resolveLang, observeLang } from './core/i18n/lang.js';
