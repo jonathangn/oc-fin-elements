@@ -18,7 +18,88 @@ src/components/fin-<name>/
 
 ---
 
-## 2. Component Implementation Template (`fin-<name>.js`)
+## 2. Form field base (`FinFieldMixin`)
+
+Any control that participates in a form extends `FinFieldMixin`. It provides the
+label, hint, error region, unique ids, ARIA wiring and `ElementInternals`
+participation, so a component only renders its own control.
+
+```javascript
+import { LitElement, css, html } from 'lit';
+import { FinFieldMixin, fieldStyles } from '../../core/field/fin-field-mixin.js';
+
+class FinThing extends FinFieldMixin(LitElement) {
+  static styles = [
+    fieldStyles,
+    css`
+      .control {
+        border: var(--fin-border-width-sm) solid var(--fin-color-border);
+        border-radius: var(--fin-border-radius-md);
+        padding: var(--fin-spacing-sm);
+        background-color: var(--fin-color-surface);
+        color: var(--fin-color-text);
+        font: inherit;
+      }
+    `,
+  ];
+
+  // `ids.control` must be the id of the internal native control: the label
+  // points at it, and the mixin applies aria-required, aria-invalid,
+  // aria-describedby, aria-disabled and aria-readonly to `controlElement`.
+  renderControl(ids) {
+    return html`
+      <input
+        id=${ids.control}
+        class="control"
+        part="input"
+        .value=${this.value ?? ''}
+        ?disabled=${this.disabled}
+        ?readonly=${this.readonly}
+        @input=${this.handleInput}
+        @blur=${this.handleBlur}
+      />
+    `;
+  }
+
+  handleInput(event) {
+    this.value = event.target.value;
+    this.setFormValue(this.value);
+    this.emitInput(this.value);
+  }
+
+  handleBlur() {
+    this.markTouched();
+    this.emitChange(this.value ?? '');
+  }
+}
+```
+
+### What the mixin gives you
+
+| Member                                   | Purpose                                                                     |
+| :--------------------------------------- | :-------------------------------------------------------------------------- |
+| `renderField(control)`                   | Label, control and feedback region; `render()` already calls it.            |
+| `renderControl(ids)`                     | **You implement this.** Return the native control with `id=${ids.control}`. |
+| `fieldIds`                               | Unique `control`, `label`, `hint`, `error` and `describedby` ids.           |
+| `controlAria`                            | Attribute map applied automatically after each render.                      |
+| `setFormValue(value, flags)`             | Submits the value and reports validity through `ElementInternals`.          |
+| `checkValidity()` / `reportValidity()`   | Delegate to `ElementInternals`.                                             |
+| `formResetCallback()`                    | Restores the initial value and clears the own error state.                  |
+| `markTouched()` / `touched`              | Gate own validation messages until interaction happened.                    |
+| `emitInput(value)` / `emitChange(value)` | Emit `fin-input` / `fin-change`, bubbling and composed.                     |
+
+### Rules
+
+- Never re-implement the label, hint or error markup: use `renderField()`.
+- `error` always wins over `hint`, and an error assigned by the consumer takes
+  priority over the component's own validation message.
+- The live region (`.field-live`) is always in the DOM and only its content
+  changes, so assistive technologies announce updates.
+- Use `fieldStyles` for the field chrome and add only the control's own styles.
+
+---
+
+## 3. Component Implementation Template (`fin-<name>.js`)
 
 ```javascript
 import { LitElement, html, css } from 'lit';
@@ -99,7 +180,7 @@ if (!customElements.get('fin-<name>')) {
 
 ---
 
-## 3. Storybook Story Template (`fin-<name>.stories.js`)
+## 4. Storybook Story Template (`fin-<name>.stories.js`)
 
 Every story file MUST document the full public API in its `argTypes` and MDX/docs blocks. The
 tables below are the required minimum; the JSDoc annotations in `fin-<name>.js` are the source of
@@ -210,7 +291,7 @@ consumer can override through the `messages` property, with the language taken f
 
 ---
 
-## 4. Quality Checklist ("Definition of Done")
+## 5. Quality Checklist ("Definition of Done")
 
 Before merging a component:
 
