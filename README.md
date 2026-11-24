@@ -94,8 +94,16 @@ import 'fin-elements/fin-button';
 | `fin-alert`  | Info, success, warning and error messages with severity roles and dismiss.          | `fin-elements/fin-alert`  |
 
 ```html
+<fin-account-card
+  name="Cuenta de ahorros"
+  type="savings"
+  number="1234567890124821"
+  balance="2350000"
+></fin-account-card>
+
+<fin-amount-input label="Monto" name="amount" max="500000" required></fin-amount-input>
+
 <fin-alert variant="warning">Verifica el monto antes de continuar.</fin-alert>
-<fin-input label="Correo" name="email" type="email" required></fin-input>
 <fin-button type="submit">Enviar</fin-button>
 ```
 

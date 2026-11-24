@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FinAlert } from '../src/components/fin-alert/fin-alert.js';
+import { FinAmountInput } from '../src/components/fin-amount-input/fin-amount-input.js';
+import { FinAccountCard } from '../src/components/fin-account-card/fin-account-card.js';
 import { FinButton } from '../src/components/fin-button/fin-button.js';
 import { FinInput } from '../src/components/fin-input/fin-input.js';
 import { FinSelect } from '../src/components/fin-select/fin-select.js';
@@ -10,6 +12,8 @@ const TAGS = {
   'fin-input': FinInput,
   'fin-select': FinSelect,
   'fin-alert': FinAlert,
+  'fin-amount-input': FinAmountInput,
+  'fin-account-card': FinAccountCard,
 };
 
 describe('package entry point', () => {

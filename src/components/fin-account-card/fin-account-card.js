@@ -161,9 +161,11 @@ export class FinAccountCard extends LitElement {
     }
 
     .toggle {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: var(--fin-spacing-xs);
+      background-color: var(--fin-color-surface);
       min-height: 2.75rem;
       padding: var(--fin-spacing-xs) var(--fin-spacing-sm);
       border: var(--fin-border-width-sm) solid var(--fin-color-border);
@@ -174,6 +176,14 @@ export class FinAccountCard extends LitElement {
       font-size: var(--fin-font-size-sm);
       cursor: pointer;
       z-index: 1;
+    }
+
+    .actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: var(--fin-spacing-sm);
     }
 
     .toggle:focus-visible,

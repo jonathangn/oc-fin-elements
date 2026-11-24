@@ -40,6 +40,14 @@
     "./fin-alert": {
       "import": "./dist/fin-alert.js",
       "default": "./dist/fin-alert.js"
+    },
+    "./fin-amount-input": {
+      "import": "./dist/fin-amount-input.js",
+      "default": "./dist/fin-amount-input.js"
+    },
+    "./fin-account-card": {
+      "import": "./dist/fin-account-card.js",
+      "default": "./dist/fin-account-card.js"
     }
   },
   "scripts": {

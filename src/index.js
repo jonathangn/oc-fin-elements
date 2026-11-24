@@ -11,6 +11,8 @@ export { FinButton } from './components/fin-button/fin-button.js';
 export { FinInput } from './components/fin-input/fin-input.js';
 export { FinSelect } from './components/fin-select/fin-select.js';
 export { FinAlert } from './components/fin-alert/fin-alert.js';
+export { FinAmountInput } from './components/fin-amount-input/fin-amount-input.js';
+export { FinAccountCard } from './components/fin-account-card/fin-account-card.js';
 
 export {
   DEFAULT_CURRENCY,

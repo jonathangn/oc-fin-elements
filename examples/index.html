@@ -105,6 +105,27 @@
       </section>
 
       <section>
+        <h2>Accounts and amounts</h2>
+        <fin-account-card
+          name="Cuenta de ahorros"
+          type="savings"
+          number="1234567890124821"
+          balance="2350000"
+          selectable
+        ></fin-account-card>
+
+        <fin-amount-input
+          label="Monto a transferir"
+          name="amount"
+          hint="Máximo 500.000 por operación"
+          max="500000"
+          required
+        ></fin-amount-input>
+
+        <output id="amount-output">fin-input: —</output>
+      </section>
+
+      <section>
         <h2>Alerts</h2>
         <fin-alert variant="info">Tu sesión expira en 10 minutos.</fin-alert>
         <fin-alert variant="success" heading="Transferencia programada">
@@ -133,6 +154,17 @@
         formOutput.textContent = `FormData: ${[...data.entries()]
           .map(([key, value]) => `${key}=${value}`)
           .join(', ')}`;
+      });
+
+      const amount = document.querySelector('fin-amount-input[name="amount"]');
+      const amountOutput = document.querySelector('#amount-output');
+      amount.addEventListener('fin-input', (event) => {
+        amountOutput.textContent = `fin-input: value=${event.detail.value}, numericValue=${event.detail.numericValue}`;
+      });
+
+      const card = document.querySelector('fin-account-card');
+      card.addEventListener('fin-visibility-change', (event) => {
+        amountOutput.textContent = `fin-visibility-change: visible=${event.detail.visible}`;
       });
 
       const email = form.querySelector('fin-input[name="email"]');
