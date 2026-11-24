@@ -24,19 +24,20 @@
   },
   "scripts": {
     "build:tokens": "sass src/styles/tokens.scss dist/tokens.css --no-source-map",
-    "build": "pnpm run build:tokens && vite build",
+    "build": "pnpm run build:tokens && pnpm run build:locales && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "lint": "eslint src tests",
-    "lint:fix": "eslint src tests --fix",
+    "lint": "eslint src tests scripts",
+    "lint:fix": "eslint src tests scripts --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
     "build:manifest": "cem analyze --globs \"src/components/**/*.js\" --exclude \"src/**/*.test.js\" --exclude \"src/**/*.stories.js\" --outdir .",
     "storybook": "pnpm run build:tokens && pnpm run build:manifest && storybook dev -p 6006",
-    "build-storybook": "pnpm run build:tokens && pnpm run build:manifest && storybook build"
+    "build-storybook": "pnpm run build:tokens && pnpm run build:manifest && storybook build",
+    "build:locales": "node scripts/build-locales.js"
   },
   "dependencies": {
     "lit": "^3.2.1"

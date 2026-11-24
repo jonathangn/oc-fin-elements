@@ -283,3 +283,11 @@ describe('FinMessages', () => {
     expect(el.i18n.lang).toBe('en');
   });
 });
+
+describe('FinMessages override key forms', () => {
+  it('accepts fully qualified keys in the messages property', async () => {
+    const el = await mount('es');
+    el.messages = { 'fin-elements.fin-test.greet': 'Cualificado {name}' };
+    expect(el.i18n.t('greet', { name: 'Ana' })).toBe('Cualificado Ana');
+  });
+});

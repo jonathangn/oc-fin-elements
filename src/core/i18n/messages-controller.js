@@ -194,12 +194,17 @@ export class FinMessages {
     if (!catalog) {
       return undefined;
     }
+    const qualified = this.qualifiedKey(key);
     if (count !== undefined) {
       const plural = pluralMessage(catalog, key, count, lang);
       if (plural !== undefined) {
         return plural;
       }
+      const pluralQualified = pluralMessage(catalog, qualified, count, lang);
+      if (pluralQualified !== undefined) {
+        return pluralQualified;
+      }
     }
-    return catalog[key];
+    return catalog[key] ?? catalog[qualified];
   }
 }
