@@ -12,6 +12,17 @@ export { FinInput } from './components/fin-input/fin-input.js';
 export { FinSelect } from './components/fin-select/fin-select.js';
 export { FinAlert } from './components/fin-alert/fin-alert.js';
 
+export {
+  DEFAULT_CURRENCY,
+  DEFAULT_LOCALE,
+  formatMoney,
+  getFormatConfig,
+  getSeparators,
+  maskAccountNumber,
+  parseMoney,
+  setFormatDefaults,
+} from './core/format/money.js';
+
 export { FinFieldMixin, fieldStyles } from './core/field/fin-field-mixin.js';
 export { FinMessages } from './core/i18n/messages-controller.js';
 export { getLang, resolveLang, observeLang } from './core/i18n/lang.js';
