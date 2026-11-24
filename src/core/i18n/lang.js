@@ -23,6 +23,7 @@ const observedRoots = new WeakSet();
 
 /**
  * Returns the base language of a tag, e.g. `es-CO` -> `es`.
+ *
  * @param {string|null|undefined} lang
  * @returns {string} Base language in lower case, or an empty string.
  */
@@ -36,6 +37,7 @@ export function baseLang(lang) {
 /**
  * Picks the language to render with: the requested one when supported,
  * otherwise the provided fallback.
+ *
  * @param {string|null|undefined} lang
  * @param {string} [fallback] Language used when `lang` is unsupported.
  * @returns {string} A supported base language.
@@ -54,6 +56,7 @@ export function resolveLang(lang, fallback = FALLBACK_LANG) {
  *
  * Walks the node, then its shadow-including ancestors, then the host's light
  * DOM ancestors, so a `lang` on any container or shadow host applies.
+ *
  * @param {Node|null} start Node to start from.
  * @returns {string|null} The declared language or `null`.
  */
@@ -82,6 +85,7 @@ export function findClosestLang(start) {
 /**
  * Resolves the language for a node: closest `lang` in the composed tree, then
  * `<html lang>`, then the fallback language.
+ *
  * @param {Node|null} node
  * @param {string} [fallback]
  * @returns {string} Supported base language.
@@ -129,6 +133,7 @@ export function notifyLangChange() {
 /**
  * Registers a listener invoked when a `lang` attribute changes anywhere in the
  * document. The same listener reference is only registered once.
+ *
  * @param {() => void} listener
  * @returns {() => void} Unregister function.
  */
@@ -146,6 +151,7 @@ export function observeLang(listener) {
  * `document` observation does not see attribute changes inside open shadow
  * roots, so components call this with their own root. Roots are only observed
  * once, and the observer lives as long as the root.
+ *
  * @param {ShadowRoot|Document} root
  */
 export function observeLangInRoot(root) {

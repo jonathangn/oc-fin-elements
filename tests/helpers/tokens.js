@@ -2,6 +2,7 @@ import '../../src/styles/tokens.scss';
 
 /**
  * Resolves a CSS custom property for a given theme by reading computed styles.
+ *
  * @param {string} tokenName Custom property name, e.g. `--fin-color-text`.
  * @param {'light'|'dark'} theme Theme to resolve the token against.
  * @returns {string} Normalized `rgb(...)` color or raw value.
@@ -17,6 +18,7 @@ export function getTokenValue(tokenName, theme) {
 
 /**
  * Normalizes hex colors to `rgb(r, g, b)` and leaves other values untouched.
+ *
  * @param {string} value
  * @returns {string}
  */
@@ -30,6 +32,7 @@ export function toRgb(value) {
 
 /**
  * Converts a hex color string (#rgb or #rrggbb) to an [r, g, b] tuple.
+ *
  * @param {string} hex
  * @returns {[number, number, number]}
  */
@@ -47,6 +50,7 @@ export function hexToRgb(hex) {
 
 /**
  * Parses an `rgb(r, g, b)` or hex color into an [r, g, b] tuple.
+ *
  * @param {string} color
  * @returns {[number, number, number]}
  */
@@ -63,6 +67,7 @@ export function parseRgb(color) {
 
 /**
  * Calculates the WCAG 2.1 relative luminance of a color.
+ *
  * @param {string} color
  * @returns {number}
  */
@@ -76,6 +81,7 @@ export function getLuminance(color) {
 
 /**
  * Calculates the WCAG 2.1 contrast ratio between two colors.
+ *
  * @param {string} color1
  * @param {string} color2
  * @returns {number}
@@ -90,6 +96,7 @@ export function getContrastRatio(color1, color2) {
 
 /**
  * Waits for one paint frame so injected stylesheets are applied.
+ *
  * @returns {Promise<void>}
  */
 export function waitForStyles() {

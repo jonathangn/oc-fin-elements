@@ -8,6 +8,7 @@
  *
  * A control only implements `renderControl(ids)`; `renderField()` draws the
  * label, the control and the feedback around it.
+ *
  * @example
  * class FinThing extends FinFieldMixin(LitElement) {
  *   renderControl(ids) {
@@ -22,6 +23,7 @@ let globalCounter = 0;
 
 /**
  * Mixin adding form-field behaviour to a Lit element.
+ *
  * @param {typeof import('lit').LitElement} Base Base element class.
  * @returns {typeof import('lit').LitElement} Extended class.
  */
@@ -73,6 +75,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Element internals, when the browser supports them.
+     *
      * @returns {ElementInternals|null}
      */
     get internals() {
@@ -81,6 +84,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Unique ids for the internal parts of this instance.
+     *
      * @returns {{control: string, label: string, hint: string, error: string, describedby: string}}
      */
     get fieldIds() {
@@ -98,6 +102,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Whether the control currently shows an error.
+     *
      * @returns {boolean}
      */
     get hasError() {
@@ -106,6 +111,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Accessibility attributes shared by every control.
+     *
      * @returns {Record<string, string|null>} Attribute name to value, or `null` to remove it.
      */
     get controlAria() {
@@ -123,6 +129,7 @@ export function FinFieldMixin(Base) {
      *
      * Lit templates do not support attribute spreading, so every control gets
      * identical wiring from here instead of repeating the attributes.
+     *
      * @param {Element} element Internal control.
      */
     applyControlAria(element) {
@@ -137,6 +144,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Applies ARIA wiring after each render.
+     *
      * @param {Map<PropertyKey, unknown>} changed
      */
     updated(changed) {
@@ -149,6 +157,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Remembers the initial value after the first render.
+     *
      * @param {Map<PropertyKey, unknown>} changed
      */
     firstUpdated(changed) {
@@ -158,6 +167,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Renders the label, the control and the feedback region.
+     *
      * @param {import('lit').TemplateResult} control Rendered control.
      * @returns {import('lit').TemplateResult}
      */
@@ -200,6 +210,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Renders the control. Subclasses must implement it.
+     *
      * @param {ReturnType<FinFieldElement['fieldIds']>} _ids
      */
     renderControl(_ids) {
@@ -208,6 +219,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Renders the field with its control.
+     *
      * @returns {import('lit').TemplateResult}
      */
     render() {
@@ -216,6 +228,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * The internal form control element, used as the validity anchor.
+     *
      * @returns {HTMLElement|null}
      */
     get controlElement() {
@@ -226,6 +239,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Reflects the value into the form and updates validity.
+     *
      * @param {string|File|FormData|null|undefined} value Value submitted with the form.
      * @param {object} [flags] Validity flags, as accepted by `ElementInternals.setValidity`.
      * @param {string} [message]
@@ -240,6 +254,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Reports whether the control is valid.
+     *
      * @returns {boolean}
      */
     checkValidity() {
@@ -248,6 +263,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Reports validity and shows the browser message when invalid.
+     *
      * @returns {boolean}
      */
     reportValidity() {
@@ -265,6 +281,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Native form disabled state.
+     *
      * @param {boolean} disabled
      */
     formDisabledCallback(disabled) {
@@ -280,6 +297,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Whether the control has been interacted with.
+     *
      * @returns {boolean}
      */
     get touched() {
@@ -288,6 +306,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Emits `fin-input` with the current value.
+     *
      * @param {string} value
      */
     emitInput(value) {
@@ -298,6 +317,7 @@ export function FinFieldMixin(Base) {
 
     /**
      * Emits `fin-change` with the current value.
+     *
      * @param {string} value
      */
     emitChange(value) {

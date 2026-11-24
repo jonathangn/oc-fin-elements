@@ -32,6 +32,7 @@ if (!customElements.get('fin-smoke-test')) {
 
 /**
  * Mounts an element in the document and returns it, cleaning up after each test.
+ *
  * @param {string} html
  * @returns {Promise<Element>}
  */

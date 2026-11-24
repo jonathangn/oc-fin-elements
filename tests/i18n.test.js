@@ -182,6 +182,7 @@ customElements.define('fin-test-messages', TestMessages);
 
 /**
  * Creates and connects a test element, returning it after the first update.
+ *
  * @param {'es'|'en'} lang
  * @returns {Promise<TestMessages>}
  */

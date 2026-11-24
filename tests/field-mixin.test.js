@@ -70,6 +70,7 @@ customElements.define('fin-test-field', TestField);
 
 /**
  * Mounts a field and waits for its first render.
+ *
  * @param {Record<string, unknown>} [props]
  * @returns {Promise<TestField>}
  */

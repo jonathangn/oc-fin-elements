@@ -38,6 +38,24 @@ export default [
           },
         },
       ],
+      // Tags read by @custom-elements-manifest/analyzer to build custom-elements.json.
+      'jsdoc/check-tag-names': [
+        'warn',
+        {
+          definedTags: [
+            'tag',
+            'customElement',
+            'slot',
+            'csspart',
+            'cssproperty',
+            'attribute',
+            'fires',
+            'summary',
+          ],
+        },
+      ],
+      'jsdoc/tag-lines': ['warn', 'any', { startLines: 1 }],
+      'jsdoc/no-undefined-types': 'off',
       'jsdoc/require-param-description': 'off',
       'jsdoc/require-returns-description': 'off',
       'lit/no-legacy-template-syntax': 'error',

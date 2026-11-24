@@ -17,6 +17,7 @@ import { getMessageResolver, onMessagesChange } from './resolver.js';
 
 /**
  * Reports whether development-only warnings are enabled.
+ *
  * @returns {boolean}
  */
 export function isDev() {
@@ -30,6 +31,7 @@ export function isDev() {
 /**
  * Replaces `{name}` placeholders with values from `params`. Placeholders
  * without a matching parameter are left untouched.
+ *
  * @param {string} text
  * @param {Record<string, unknown>} [params]
  * @returns {string}
@@ -46,6 +48,7 @@ export function interpolate(text, params) {
 
 /**
  * Picks the plural variant of a key for a language and count.
+ *
  * @param {Record<string, string>} catalog Messages for one language.
  * @param {string} key Base key without plural suffix.
  * @param {number} count
@@ -115,6 +118,7 @@ export class FinMessages {
 
   /**
    * Recomputes the active language from the composed tree.
+   *
    * @returns {boolean} Whether the language changed.
    */
   updateLang() {
@@ -128,6 +132,7 @@ export class FinMessages {
 
   /**
    * Returns the full key used by external resolvers.
+   *
    * @param {string} key
    * @returns {string}
    */
@@ -137,6 +142,7 @@ export class FinMessages {
 
   /**
    * Resolves a message for the active language.
+   *
    * @param {string} key
    * @param {Record<string, unknown>} [params]
    * @returns {string}
@@ -183,6 +189,7 @@ export class FinMessages {
   /**
    * Looks a key up in one catalog, honouring plural variants when a count is
    * provided.
+   *
    * @param {Record<string, string>|undefined} catalog
    * @param {string} key
    * @param {number|undefined} count

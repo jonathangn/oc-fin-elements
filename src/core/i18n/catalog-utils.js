@@ -10,6 +10,7 @@ export const LOCALES_PREFIX = 'fin-elements';
 
 /**
  * Qualifies a short message key with its component.
+ *
  * @param {string} component Component tag, e.g. `fin-button`.
  * @param {string} key Short key, e.g. `loading`.
  * @returns {string}
@@ -20,6 +21,7 @@ export function qualifyKey(component, key) {
 
 /**
  * Builds the language → qualified key → text map published as `locales.json`.
+ *
  * @param {{component: string, catalog: Record<string, Record<string, string>>}[]} entries
  * @returns {Record<string, Record<string, string>>}
  */
@@ -45,6 +47,7 @@ export function buildLocales(entries) {
 /**
  * Lists the keys each language is missing compared with the union of all
  * languages, so a catalog that is not fully translated fails loudly.
+ *
  * @param {{component: string, catalog: Record<string, Record<string, string>>}[]} entries
  * @returns {string[]} Human-readable mismatches; empty when every catalog is complete.
  */

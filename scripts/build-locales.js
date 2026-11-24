@@ -18,6 +18,7 @@ const outputFile = resolve(outputDir, 'locales.json');
 
 /**
  * Imports every component catalog module.
+ *
  * @returns {Promise<{component: string, catalog: Record<string, Record<string, string>>}[]>}
  */
 async function loadCatalogs() {

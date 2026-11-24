@@ -14,6 +14,7 @@ const changeListeners = new Set();
 
 /**
  * Registers the function used to look up messages in the host application.
+ *
  * @param {((key: string, params?: object) => string|null|undefined)|null} resolver
  */
 export function setMessageResolver(resolver) {
@@ -23,6 +24,7 @@ export function setMessageResolver(resolver) {
 
 /**
  * Returns the registered external resolver, if any.
+ *
  * @returns {((key: string, params?: object) => string|null|undefined)|null}
  */
 export function getMessageResolver() {
@@ -31,6 +33,7 @@ export function getMessageResolver() {
 
 /**
  * Registers a listener called when the external resolver is replaced.
+ *
  * @param {() => void} listener
  * @returns {() => void} Unregister function.
  */

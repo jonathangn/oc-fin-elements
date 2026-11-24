@@ -2,6 +2,7 @@ import axe from 'axe-core';
 
 /**
  * Runs axe-core against a container and returns its violations.
+ *
  * @param {Element} container Element to audit, including its shadow roots.
  * @param {object} [options] Extra axe options.
  * @returns {Promise<object[]>} Violations found.
@@ -16,6 +17,7 @@ export async function getAxeViolations(container, options = {}) {
 
 /**
  * Formats axe violations into a readable failure message.
+ *
  * @param {object[]} violations
  * @returns {string}
  */
@@ -27,6 +29,7 @@ export function formatViolations(violations) {
 
 /**
  * Asserts that axe finds no violations, reporting the offending nodes.
+ *
  * @param {Element} container
  * @param {object} [options]
  * @returns {Promise<void>}

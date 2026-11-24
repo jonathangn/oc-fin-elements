@@ -30,6 +30,7 @@ if (!customElements.get('fin-themed-element')) {
 
 /**
  * Creates an element tree from HTML string, appends it to body and returns its root element.
+ *
  * @param {string} markup
  * @returns {Promise<Element>}
  */
@@ -47,6 +48,7 @@ async function fixture(markup) {
 
 /**
  * Sets the emulated `prefers-color-scheme` for the browser session.
+ *
  * @param {'light'|'dark'|null} scheme
  * @returns {Promise<void>}
  */
