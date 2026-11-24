@@ -38,8 +38,17 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Unit tests
+        run: pnpm test
+
       - name: Build Storybook
         run: pnpm run build-storybook
+
+      - name: Verify the static build
+        run: test -f storybook-static/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

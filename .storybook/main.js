@@ -9,6 +9,9 @@ const config = {
   docs: {
     autodocs: 'tag',
   },
+  // Relative asset URLs keep the build working under the repository subpath
+  // that GitHub Pages project sites use.
+  viteFinal: async (config) => ({ ...config, base: './' }),
 };
 
 export default config;

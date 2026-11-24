@@ -189,8 +189,18 @@ Commit messages are enforced using commitlint:
 
 ## GitHub Pages Deployment
 
-Storybook is deployed automatically on every push to `main` via `.github/workflows/deploy-storybook.yml`.
-Ensure GitHub Pages is enabled in the repository settings:
+Storybook is deployed automatically on every push to `main` via
+`.github/workflows/deploy-storybook.yml`, which lints, runs the tests and builds
+the static site before publishing it.
 
-- Go to **Settings** > **Pages**
-- Source: **GitHub Actions**
+Two repository settings are required once, and only the repository owner can do
+them:
+
+- **Settings → Pages → Source: GitHub Actions**
+- Protect `main` and `develop` (branch protection or rulesets). The CI workflow
+  runs on every pull request into either branch.
+
+The workflow needs no secrets: it authenticates to Pages with the `GITHUB_TOKEN`
+through the `pages` and `id-token` permissions declared in the file. Asset URLs
+are relative, so the site works under the `/fin-elements/` subpath of a project
+site without further configuration.
