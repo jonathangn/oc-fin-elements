@@ -2,7 +2,7 @@
 
 ## 1. Proyecto base y build de librería
 
-- [x] 1.1 Crear rama `feature/setup-library-tooling` desde `develop`; crear `package.json` (name `fin-ui`, type module, `engines` según `.nvmrc`, scripts vacíos de marcador) con `lit` como única dependency; verificar con `pnpm install` sin errores
+- [x] 1.1 Crear rama `feature/setup-library-tooling` desde `develop`; crear `package.json` (name `fin-elements`, type module, `engines` según `.nvmrc`, scripts vacíos de marcador) con `lit` como única dependency; verificar con `pnpm install` sin errores
 - [x] 1.2 Crear `vite.config.js` en modo librería (ESM, `lit` externo, entradas `src/index.js` + glob de componentes) y `src/index.js` vacío; verificar que `pnpm run build` genera `dist/` con código 0
 - [x] 1.3 Declarar `package.json#exports` (`.` y `./fin-<name>`, `./tokens.css`) y `files`; verificar con `pnpm pack --dry-run` que solo incluye `dist/`
 - [x] 1.4 Añadir `docs` de uso sin framework: página `examples/index.html` que carga el build; verificar abriéndola con `vite preview` sin errores en consola

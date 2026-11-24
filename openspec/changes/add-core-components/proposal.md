@@ -1,6 +1,6 @@
 ## Why
 
-Las pantallas críticas del wallet (paso 1 de la transferencia y el dashboard de cuentas) necesitan dos componentes que ninguna librería genérica resuelve bien: un campo de monto con formato monetario y validación, y una tarjeta de cuenta que enmascara por defecto número y saldo. Son el núcleo del valor de dominio de fin-ui, y se construyen sobre la base de `add-foundation`.
+Las pantallas críticas del wallet (paso 1 de la transferencia y el dashboard de cuentas) necesitan dos componentes que ninguna librería genérica resuelve bien: un campo de monto con formato monetario y validación, y una tarjeta de cuenta que enmascara por defecto número y saldo. Son el núcleo del valor de dominio de fin-elements, y se construyen sobre la base de `add-foundation`.
 
 ## What Changes
 

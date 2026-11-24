@@ -55,4 +55,4 @@ No hay migración: es un proyecto nuevo. Rollback: revertir el merge del feature
 
 ## Open Questions
 
-- Nombre del repositorio de GitHub (afecta la URL base de Pages y `base` de Vite/Storybook). El paquete npm ya está decidido: `fin-ui`; la carpeta y el repo pueden seguir llamándose `fin-elements`. Se confirma al crear el repo remoto sin alterar specs.
+- Nombre del repositorio de GitHub (afecta la URL base de Pages y `base` de Vite/Storybook). El paquete npm ya está decidido: `fin-elements`; la carpeta y el repo pueden seguir llamándose `fin-elements`. Se confirma al crear el repo remoto sin alterar specs.

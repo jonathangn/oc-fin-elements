@@ -44,8 +44,8 @@
 ## 7. Adaptador Open Cells
 
 - [ ] 7.1 Implementar `setMessageResolver` en el núcleo y el entry `src/open-cells/index.js` que lo conecta con `t` de `@open-cells/localize` (peerDependency opcional), escucha los eventos `app-localize-*` y no solicita recursos por su cuenta; verificar con una prueba que usa la versión instalada de localize, una clave sobrescrita, un cambio de idioma con `setLang` y que no se emite ninguna petición de red
-- [ ] 7.2 Probar que `import 'fin-ui'` funciona sin instalar `@open-cells/localize` y que una clave ausente usa el mensaje por defecto; verificar con pruebas de ambos escenarios
-- [ ] 7.3 Declarar el export `fin-ui/open-cells`, `peerDependenciesMeta` y el archivo `locales/locales.json` en `package.json`; documentar la integración en `docs/open-cells.md` con las dos formas de incorporar `locales.json` (fusión en el build de la app o `setUrl` + `setUseBundles(true)`) y el patrón de páginas que enlazan canales con propiedades de los componentes; verificar con `pnpm pack --dry-run`
+- [ ] 7.2 Probar que `import 'fin-elements'` funciona sin instalar `@open-cells/localize` y que una clave ausente usa el mensaje por defecto; verificar con pruebas de ambos escenarios
+- [ ] 7.3 Declarar el export `fin-elements/open-cells`, `peerDependenciesMeta` y el archivo `locales/locales.json` en `package.json`; documentar la integración en `docs/open-cells.md` con las dos formas de incorporar `locales.json` (fusión en el build de la app o `setUrl` + `setUseBundles(true)`) y el patrón de páginas que enlazan canales con propiedades de los componentes; verificar con `pnpm pack --dry-run`
 
 ## 8. Integración
 

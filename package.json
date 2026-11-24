@@ -1,0 +1,78 @@
+{
+  "name": "fin-elements",
+  "version": "0.1.0",
+  "description": "Open source Web Components library for banking/fintech UI",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./fin-*": {
+      "import": "./dist/fin-*.js",
+      "default": "./dist/fin-*.js"
+    }
+  },
+  "scripts": {
+    "build:tokens": "sass src/styles/tokens.scss dist/tokens.css --no-source-map",
+    "build": "pnpm run build:tokens && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src tests",
+    "lint:fix": "eslint src tests --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky",
+    "build:manifest": "cem analyze --globs \"src/components/**/*.js\" --exclude \"src/**/*.test.js\" --exclude \"src/**/*.stories.js\" --outdir .",
+    "storybook": "pnpm run build:tokens && pnpm run build:manifest && storybook dev -p 6006",
+    "build-storybook": "pnpm run build:tokens && pnpm run build:manifest && storybook build"
+  },
+  "dependencies": {
+    "lit": "^3.2.1"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@custom-elements-manifest/analyzer": "0.11.0",
+    "@eslint/js": "^10.0.1",
+    "@storybook/addon-a11y": "10.6.7",
+    "@storybook/web-components-vite": "10.6.7",
+    "@vitest/browser": "^5.1.0",
+    "@vitest/browser-playwright": "^5.1.0",
+    "@vitest/coverage-v8": "^5.1.0",
+    "eslint": "^10.14.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-jsdoc": "^65.4.5",
+    "eslint-plugin-lit": "^2.3.1",
+    "eslint-plugin-wc": "^3.1.0",
+    "globals": "^17.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.0",
+    "playwright": "^1.65.0",
+    "prettier": "^3.9.10",
+    "sass": "^1.108.1",
+    "storybook": "10.6.7",
+    "vite": "^8.3.7",
+    "vitest": "^5.1.0"
+  },
+  "keywords": [
+    "web-components",
+    "lit",
+    "fintech",
+    "banking-ui",
+    "cells"
+  ],
+  "license": "MIT",
+  "customElements": "custom-elements.json"
+}

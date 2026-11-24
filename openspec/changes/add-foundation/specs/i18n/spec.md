@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Permitir que todo texto propio de los componentes de fin-ui se muestre en el idioma del usuario, se pueda sobrescribir desde el proyecto consumidor y se integre con `@open-cells/localize` sin imponerlo como dependencia.
+Permitir que todo texto propio de los componentes de fin-elements se muestre en el idioma del usuario, se pueda sobrescribir desde el proyecto consumidor y se integre con `@open-cells/localize` sin imponerlo como dependencia.
 
 ## ADDED Requirements
 
@@ -83,14 +83,14 @@ Si falta un mensaje en el idioma resuelto, el componente SHALL usar el mensaje d
 - **THEN** muestra la clave y emite una advertencia en consola
 
 ### Requirement: Adaptador opcional para Open Cells
-El paquete SHALL ofrecer un entry point `fin-ui/open-cells` que, al activarse, resuelva los mensajes mediante `@open-cells/localize` usando las claves `fin-ui.<componente>.<clave>`, publique un `locales.json` con todas las claves en `es` y `en`, y MUST NOT ser necesario para usar la librería.
+El paquete SHALL ofrecer un entry point `fin-elements/open-cells` que, al activarse, resuelva los mensajes mediante `@open-cells/localize` usando las claves `fin-elements.<componente>.<clave>`, publique un `locales.json` con todas las claves en `es` y `en`, y MUST NOT ser necesario para usar la librería.
 
 #### Scenario: Uso sin Open Cells
-- **WHEN** una página importa `fin-ui` sin instalar `@open-cells/localize`
+- **WHEN** una página importa `fin-elements` sin instalar `@open-cells/localize`
 - **THEN** los componentes funcionan y se traducen con los mensajes por defecto
 
 #### Scenario: Uso con Open Cells
-- **GIVEN** una app que activa el adaptador y cuyo `locales.json` define `fin-ui.fin-input.show-password` con un texto propio
+- **GIVEN** una app que activa el adaptador y cuyo `locales.json` define `fin-elements.fin-input.show-password` con un texto propio
 - **WHEN** el componente se renderiza
 - **THEN** muestra el texto provisto por `@open-cells/localize`
 
@@ -113,4 +113,4 @@ El build SHALL generar `dist/locales/locales.json` con todas las claves de todos
 
 #### Scenario: Archivo generado
 - **WHEN** se ejecuta `pnpm run build`
-- **THEN** existe `dist/locales/locales.json` con las claves `fin-ui.*` de `es` y `en`
+- **THEN** existe `dist/locales/locales.json` con las claves `fin-elements.*` de `es` y `en`

@@ -15,15 +15,15 @@ El sistema SHALL generar con `pnpm run build` un directorio `dist/` con módulos
 - **AND** `dist/` contiene el bundle ESM de la librería y el archivo CSS de tokens
 
 ### Requirement: Nombre del paquete
-El paquete SHALL publicarse bajo el nombre npm `fin-ui`, y todos los especificadores de importación documentados MUST usar ese nombre.
+El paquete SHALL publicarse bajo el nombre npm `fin-elements`, y todos los especificadores de importación documentados MUST usar ese nombre.
 
 #### Scenario: Nombre en el manifiesto
 - **WHEN** se inspecciona el campo `name` de `package.json`
-- **THEN** su valor es `fin-ui`
+- **THEN** su valor es `fin-elements`
 
 #### Scenario: Importación documentada
 - **WHEN** el README muestra cómo importar un componente
-- **THEN** el especificador comienza con `fin-ui`
+- **THEN** el especificador comienza con `fin-elements`
 
 ### Requirement: Punto de entrada y exports por componente
 El paquete SHALL exponer un punto de entrada principal que registra todos los custom elements y exports individuales por componente para cargarlos de forma independiente.

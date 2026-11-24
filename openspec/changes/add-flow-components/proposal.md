@@ -1,6 +1,6 @@
 ## Why
 
-Los flujos críticos de cells-wallet (login con OTP, listado de movimientos y transferencia en 3 pasos) necesitan tres componentes que completan el MVP de fin-ui: una lista de movimientos con estados de carga, vacío y error, un campo de código OTP que funcione con autocompletado de SMS, y un indicador de pasos accesible. Se construyen sobre `add-foundation` y `add-core-components`.
+Los flujos críticos de cells-wallet (login con OTP, listado de movimientos y transferencia en 3 pasos) necesitan tres componentes que completan el MVP de fin-elements: una lista de movimientos con estados de carga, vacío y error, un campo de código OTP que funcione con autocompletado de SMS, y un indicador de pasos accesible. Se construyen sobre `add-foundation` y `add-core-components`.
 
 ## What Changes
 

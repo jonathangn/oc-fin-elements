@@ -1,0 +1,13 @@
+dist/
+coverage/
+node_modules/
+storybook-static/
+.pnpm-store/
+pnpm-lock.yaml
+.agents/
+.claude/
+.dsh/
+openspec/
+
+
+custom-elements.json

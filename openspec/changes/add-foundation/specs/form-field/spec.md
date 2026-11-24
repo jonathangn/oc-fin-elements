@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Dar a todos los controles de formulario de fin-ui el mismo comportamiento de label, hint, error, estados y participación en formularios nativos, con accesibilidad resuelta una sola vez.
+Dar a todos los controles de formulario de fin-elements el mismo comportamiento de label, hint, error, estados y participación en formularios nativos, con accesibilidad resuelta una sola vez.
 
 ## ADDED Requirements
 

@@ -1,0 +1,48 @@
+@use 'primitives' as p;
+
+@mixin tokens {
+  // Surface
+  --fin-color-surface: #{p.$color-white};
+  --fin-color-surface-subtle: #{p.$color-slate-50};
+  --fin-color-surface-inverse: #{p.$color-slate-900};
+
+  // Text
+  --fin-color-text: #{p.$color-slate-900};
+  --fin-color-text-subtle: #{p.$color-slate-600};
+  --fin-color-text-inverse: #{p.$color-white};
+
+  // Border
+  --fin-color-border: #{p.$color-slate-500};
+  --fin-color-border-subtle: #{p.$color-slate-300};
+  --fin-color-border-focus: #{p.$color-blue-600};
+
+  // Primary interactive
+  --fin-color-primary: #{p.$color-blue-600};
+  --fin-color-primary-hover: #{p.$color-blue-700};
+  --fin-color-primary-active: #{p.$color-blue-900};
+  --fin-color-primary-text: #{p.$color-white};
+
+  // Feedback: Hint
+  --fin-color-hint: #{p.$color-slate-600};
+
+  // Feedback: Error
+  --fin-color-error: #{p.$color-red-700};
+  --fin-color-error-text: #{p.$color-red-700};
+  --fin-color-error-border: #{p.$color-red-600};
+  --fin-color-error-surface: #{p.$color-red-50};
+
+  // Feedback: Success
+  --fin-color-success: #{p.$color-green-700};
+  --fin-color-success-text: #{p.$color-green-700};
+  --fin-color-success-border: #{p.$color-green-600};
+  --fin-color-success-surface: #{p.$color-green-50};
+
+  // Feedback: Disabled
+  --fin-color-disabled: #{p.$color-slate-400};
+  --fin-color-disabled-surface: #{p.$color-slate-100};
+  --fin-color-disabled-text: #{p.$color-slate-400};
+  --fin-color-disabled-border: #{p.$color-slate-300};
+
+  // Focus
+  --fin-focus-ring-color: #{p.$color-blue-600};
+}

@@ -5,7 +5,7 @@ context: |
   (montos, cuentas, movimientos, OTP, pasos de flujo). Es portafolio público de un desarrollador
   Front-end que se postula a un rol Cells (BBVA): cada cambio debe demostrar buenas prácticas
   reales, no demos desechables.
-  El paquete npm se llama `fin-ui` (el repo y la carpeta se llaman fin-elements).
+  El paquete npm se llama `fin-elements` (el repo y la carpeta se llaman fin-elements).
   Consumidor principal: la app hermana ../cells-wallet (Open Cells). Los componentes deben
   funcionar sin framework, en cualquier página HTML y dentro de Open Cells.
 
@@ -32,7 +32,7 @@ context: |
   - Sin dependencias de runtime aparte de Lit.
   - i18n desde el inicio: todo texto que renderiza un componente sale de mensajes por defecto
     (es y en) sobrescribibles con la propiedad `messages` y con el idioma tomado de `<html lang>`.
-    Integración con Open Cells mediante un adaptador opcional (`fin-ui/open-cells`) que usa
+    Integración con Open Cells mediante un adaptador opcional (`fin-elements/open-cells`) que usa
     @open-cells/localize como peerDependency opcional; el núcleo nunca depende de él. El texto que
     llega por propiedad o slot lo traduce el consumidor.
   - Temas claro y oscuro mediante tokens semánticos (`--fin-color-surface`, `--fin-color-text`, etc.)

@@ -5,7 +5,7 @@ fin-elements no tiene todavía código ni herramientas: sin una base de build, t
 ## What Changes
 
 - Proyecto npm de librería ESM con Vite en modo librería, Lit 3 como única dependencia de runtime (peer/dependency) y JSDoc para tipos públicos (sin TypeScript en `src/`).
-- Punto de entrada `src/index.js` que registra/exporta componentes, y exports por componente (`fin-ui/fin-<name>`) bajo el paquete npm `fin-ui`, con el CSS de tokens publicado aparte.
+- Punto de entrada `src/index.js` que registra/exporta componentes, y exports por componente (`fin-elements/fin-<name>`) bajo el paquete npm `fin-elements`, con el CSS de tokens publicado aparte.
 - Tokens de diseño en Sass (`src/styles/tokens/*.scss`) compilados a CSS custom properties `--fin-*` en dos capas (primitivos y semánticos), con temas claro y oscuro (`data-fin-theme` y `prefers-color-scheme`) y tokens de feedback (hint, error, éxito, deshabilitado), todos sobrescribibles por el proyecto consumidor.
 - Storybook (web-components-vite) con plantilla de story, documentación de API pública (propiedades, eventos, slots, CSS parts, claves i18n) y controles globales de tema e idioma.
 - Vitest en modo navegador (Chromium) con su API nativa y una prueba de humo del andamiaje.
@@ -37,6 +37,6 @@ fin-elements no tiene todavía código ni herramientas: sin una base de build, t
 - Componentes reales (`fin-amount-input`, `fin-account-card`, etc.): se crean en cambios posteriores.
 - Publicación en npm y versionado automático de releases.
 - Infraestructura i18n, base de campos de formulario (label/hint/error) y componentes primitivos: se crean en el cambio `add-foundation`.
-- Adaptador `fin-ui/open-cells` con `@open-cells/localize` (también en `add-foundation`).
+- Adaptador `fin-elements/open-cells` con `@open-cells/localize` (también en `add-foundation`).
 - Pruebas de regresión visual.
 - Pruebas de interacción en Storybook y pruebas E2E.
