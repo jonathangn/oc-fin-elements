@@ -103,12 +103,13 @@ export function FinFieldMixin(Base) {
       const base = this._uid;
       const hint = `${base}-hint`;
       const error = `${base}-error`;
+      const primary = this.hasError ? error : hint;
       return {
         control: `${base}-control`,
         label: `${base}-label`,
         hint,
         error,
-        describedby: this.hasError ? error : hint,
+        describedby: [primary, ...this.extraDescribedBy()].filter(Boolean).join(' '),
       };
     }
 
@@ -147,6 +148,17 @@ export function FinFieldMixin(Base) {
       }
       const declared = Object.values(catalog).some((messages) => 'required' in messages);
       return declared ? this.i18n.t('required') : '';
+    }
+
+    /**
+     * Extra element ids to append to `aria-describedby`.
+     *
+     * Subclasses override this to add their own descriptions.
+     *
+     * @returns {string[]}
+     */
+    extraDescribedBy() {
+      return [];
     }
 
     /**
