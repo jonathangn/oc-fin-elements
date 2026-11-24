@@ -1,10 +1,10 @@
-# fin-ui (`fin-elements`)
+# fin-elements
 
 [![CI](https://github.com/open-cells/fin-elements/actions/workflows/ci.yml/badge.svg)](https://github.com/open-cells/fin-elements/actions/workflows/ci.yml)
 
 Open source Web Components library (Lit 3) for banking and fintech user interfaces.
 
-`fin-ui` provides accessible, themeable, zero-framework-dependency Web Components designed to be used in any modern web application, including static HTML pages and Open Cells applications (such as the sibling `cells-wallet` project).
+`fin-elements` provides accessible, themeable, zero-framework-dependency Web Components designed to be used in any modern web application, including static HTML pages and Open Cells applications (such as the sibling `cells-wallet` project).
 
 ---
 
@@ -24,13 +24,13 @@ Open source Web Components library (Lit 3) for banking and fintech user interfac
 Using `pnpm`:
 
 ```bash
-pnpm add fin-ui
+pnpm add fin-elements
 ```
 
 Or using `npm`:
 
 ```bash
-npm install fin-ui
+npm install fin-elements
 ```
 
 ---
@@ -49,11 +49,11 @@ Import the compiled stylesheet and JavaScript bundle:
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Fin-UI Demo</title>
     <!-- Load tokens stylesheet -->
-    <link rel="stylesheet" href="node_modules/fin-ui/dist/tokens.css" />
+    <link rel="stylesheet" href="node_modules/fin-elements/dist/tokens.css" />
   </head>
   <body>
     <!-- All registered components are immediately ready -->
-    <script type="module" src="node_modules/fin-ui/dist/index.js"></script>
+    <script type="module" src="node_modules/fin-elements/dist/index.js"></script>
   </body>
 </html>
 ```
@@ -61,15 +61,15 @@ Import the compiled stylesheet and JavaScript bundle:
 ### 2. Loading Individual Components (Tree Shaking)
 
 ```javascript
-import 'fin-ui/tokens.css';
-import 'fin-ui/fin-button';
+import 'fin-elements/tokens.css';
+import 'fin-elements/fin-button';
 ```
 
 ---
 
 ## Theming
 
-`fin-ui` uses CSS custom properties `--fin-*`. Themes can be controlled dynamically:
+`fin-elements` uses CSS custom properties `--fin-*`. Themes can be controlled dynamically:
 
 - **Light theme (default)**: Applied to `:root` or via container attribute `data-fin-theme="light"`.
 - **Dark theme**: Applied via `data-fin-theme="dark"` or automatically through system `prefers-color-scheme: dark` when no explicit attribute is present.
@@ -84,6 +84,46 @@ import 'fin-ui/fin-button';
 
 ---
 
+## Components
+
+| Component    | What it does                                                                        | Entry point               |
+| :----------- | :---------------------------------------------------------------------------------- | :------------------------ |
+| `fin-button` | Button with primary, secondary, ghost and danger variants, loading and form submit. | `fin-elements/fin-button` |
+| `fin-input`  | Text field with label, hint, error, native validation and password toggle.          | `fin-elements/fin-input`  |
+| `fin-select` | Select that wraps the native `<select>` to keep keyboard and mobile behaviour.      | `fin-elements/fin-select` |
+| `fin-alert`  | Info, success, warning and error messages with severity roles and dismiss.          | `fin-elements/fin-alert`  |
+
+```html
+<fin-alert variant="warning">Verifica el monto antes de continuar.</fin-alert>
+<fin-input label="Correo" name="email" type="email" required></fin-input>
+<fin-button type="submit">Enviar</fin-button>
+```
+
+### Events
+
+Every component emits `fin-*` events that bubble and are composed, so they cross
+shadow boundaries and reach a listener in the page:
+
+| Event         | Emitted by  | `detail`    |
+| :------------ | :---------- | :---------- |
+| `fin-input`   | fields      | `{ value }` |
+| `fin-change`  | fields      | `{ value }` |
+| `fin-dismiss` | `fin-alert` | none        |
+
+### Internationalization
+
+Components ship `es` and `en` messages and resolve the language from the closest
+`lang` attribute, then `<html lang>`. Override any key with the `messages`
+property, or activate the optional Open Cells adapter:
+
+```javascript
+import 'fin-elements/open-cells';
+```
+
+See [docs/i18n.md](docs/i18n.md) and [docs/open-cells.md](docs/open-cells.md).
+
+---
+
 ## Development Scripts
 
 | Command                    | Description                                                                 |
@@ -91,6 +131,7 @@ import 'fin-ui/fin-button';
 | `pnpm install`             | Install development dependencies                                            |
 | `pnpm run build`           | Compile SCSS tokens to `dist/tokens.css` and build library bundle with Vite |
 | `pnpm run build:tokens`    | Compile SCSS tokens only                                                    |
+| `pnpm run build:locales`   | Generate `dist/locales/locales.json` from the component catalogs            |
 | `pnpm run build:manifest`  | Generate `custom-elements.json` from JSDoc for the Storybook API tables     |
 | `pnpm run test`            | Run unit and token contrast tests with Vitest                               |
 | `pnpm run test:coverage`   | Run tests with V8 coverage report                                           |
