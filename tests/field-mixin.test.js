@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { LitElement, css, html } from 'lit';
 import { FinFieldMixin, fieldStyles } from '../src/core/field/fin-field-mixin.js';
 import { FinMessages } from '../src/core/i18n/messages-controller.js';
-import { expectNoViolations } from './helpers/a11y.js';
+import { applyTheme, expectNoViolations, resetTheme } from './helpers/a11y.js';
 
 const catalog = {
   es: { required: 'Obligatorio' },
@@ -249,16 +249,16 @@ describe('FinFieldMixin: form participation', () => {
 
 describe('FinFieldMixin: appearance and accessibility', () => {
   it('has no axe violations in the light theme', async () => {
-    document.documentElement.setAttribute('data-fin-theme', 'light');
+    applyTheme('light');
     await mount({ label: 'Correo', hint: 'Ayuda', error: 'Correo no válido', value: 'x' });
     await expectNoViolations(document.body);
   });
 
   it('has no axe violations in the dark theme', async () => {
-    document.documentElement.setAttribute('data-fin-theme', 'dark');
+    applyTheme('dark');
     await mount({ label: 'Correo', hint: 'Ayuda', required: true, value: 'x' });
     await expectNoViolations(document.body);
-    document.documentElement.removeAttribute('data-fin-theme');
+    resetTheme();
   });
 
   it('shows the error with an icon, not only color', async () => {

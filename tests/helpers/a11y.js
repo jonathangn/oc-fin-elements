@@ -40,3 +40,34 @@ export async function expectNoViolations(container, options = {}) {
     throw new Error(`axe violations:\n${formatViolations(violations)}`);
   }
 }
+
+/**
+ * Applies a theme to the document, including its surface background.
+ *
+ * The components use semantic tokens for text and surfaces, so a themed audit
+ * must also paint the page surface. Otherwise light text is measured against
+ * the default white page and reports a contrast failure that does not exist in
+ * a real themed page.
+ *
+ * @param {'light'|'dark'} theme
+ * @returns {void}
+ */
+export function applyTheme(theme) {
+  document.documentElement.setAttribute('data-fin-theme', theme);
+  const probe = document.createElement('div');
+  probe.style.display = 'none';
+  document.body.appendChild(probe);
+  const surface = getComputedStyle(probe).getPropertyValue('--fin-color-surface').trim();
+  probe.remove();
+  document.body.style.backgroundColor = surface || (theme === 'dark' ? '#0f172a' : '#ffffff');
+}
+
+/**
+ * Removes the theme applied by `applyTheme`.
+ *
+ * @returns {void}
+ */
+export function resetTheme() {
+  document.documentElement.removeAttribute('data-fin-theme');
+  document.body.style.backgroundColor = '';
+}

@@ -71,6 +71,8 @@ export function FinFieldMixin(Base) {
       this._initialValue = this.value ?? '';
       /** @private */
       this._touched = false;
+      /** @private */
+      this._internalError = null;
     }
 
     /**
@@ -101,12 +103,49 @@ export function FinFieldMixin(Base) {
     }
 
     /**
+     * Error text to show: a consumer-assigned error wins over the component's own
+     * validation message.
+     *
+     * @returns {string|null}
+     */
+    get errorMessage() {
+      return this.error ?? this._internalError ?? null;
+    }
+
+    /**
+     * Sets or clears the component's own error message.
+     *
+     * @param {string|null} message
+     */
+    setInternalError(message) {
+      if (this._internalError !== message) {
+        this._internalError = message;
+        this.requestUpdate();
+      }
+    }
+
+    /**
+     * Accessible text for the required indicator, when the component declares a
+     * `required` message.
+     *
+     * @returns {string}
+     */
+    get requiredAccessibleText() {
+      const catalog = this.i18n?.catalog;
+      if (!catalog) {
+        return '';
+      }
+      const declared = Object.values(catalog).some((messages) => 'required' in messages);
+      return declared ? this.i18n.t('required') : '';
+    }
+
+    /**
      * Whether the control currently shows an error.
      *
      * @returns {boolean}
      */
     get hasError() {
-      return Boolean(this.error);
+      return this.errorMessage !== null;
     }
 
     /**
@@ -177,7 +216,12 @@ export function FinFieldMixin(Base) {
         <div class="field" part="field">
           <label class="field-label" part="label" id=${ids.label} for=${ids.control}>
             ${this.label ? html`${this.label}` : html`<slot name="label"></slot>`}
-            ${this.required ? html`<span class="field-required" aria-hidden="true">*</span>` : nothing}
+            ${
+              this.required
+                ? html`<span class="field-required" aria-hidden="true">*</span>
+                    <span class="visually-hidden">${this.requiredAccessibleText}</span>`
+                : nothing
+            }
           </label>
           ${control}
           <div class="field-feedback">
@@ -196,7 +240,7 @@ export function FinFieldMixin(Base) {
                   ? html`
                       <p class="field-error" part="error">
                         <span class="field-error-icon" aria-hidden="true">${errorIcon}</span>
-                        <span>${this.error}</span>
+                        <span>${this.errorMessage}</span>
                       </p>
                     `
                   : nothing
@@ -277,6 +321,7 @@ export function FinFieldMixin(Base) {
       this.value = this._initialValue;
       this._touched = false;
       this.error = undefined;
+      this._internalError = null;
     }
 
     /**
@@ -346,6 +391,19 @@ export const fieldStyles = css`
     flex-direction: column;
     gap: var(--fin-spacing-xs);
     min-width: 0;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
 
   .field-label {

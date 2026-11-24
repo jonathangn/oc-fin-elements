@@ -10,6 +10,7 @@ export default defineConfig({
       instances: [{ browser: 'chromium' }],
     },
     include: ['tests/**/*.test.js', 'src/**/*.test.js'],
+    setupFiles: ['./tests/setup.js'],
     css: true,
     coverage: {
       provider: 'v8',

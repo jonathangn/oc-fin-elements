@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { html } from 'lit';
 import '../src/components/fin-button/fin-button.js';
-import { expectNoViolations } from './helpers/a11y.js';
+import { applyTheme, expectNoViolations, resetTheme } from './helpers/a11y.js';
 
 /**
  * Mounts markup inside a main landmark and returns the first fin-button.
@@ -35,7 +35,7 @@ function buttonOf(el) {
 afterEach(() => {
   document.body.innerHTML = '';
   document.documentElement.lang = 'es';
-  document.documentElement.removeAttribute('data-fin-theme');
+  resetTheme();
 });
 
 describe('fin-button: defaults', () => {
@@ -199,7 +199,7 @@ describe('fin-button: loading', () => {
 
 describe('fin-button: appearance', () => {
   it('has no axe violations in the light theme', async () => {
-    document.documentElement.setAttribute('data-fin-theme', 'light');
+    applyTheme('light');
     await mount(html`
       <div>
         <fin-button>Primary</fin-button>
@@ -212,7 +212,7 @@ describe('fin-button: appearance', () => {
   });
 
   it('has no axe violations in the dark theme', async () => {
-    document.documentElement.setAttribute('data-fin-theme', 'dark');
+    applyTheme('dark');
     await mount(html`
       <div>
         <fin-button>Primary</fin-button>
