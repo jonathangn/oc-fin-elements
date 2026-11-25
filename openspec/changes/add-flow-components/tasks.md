@@ -2,10 +2,10 @@
 
 ## 1. Formato de fechas (date-format)
 
-- [ ] 1.1 Crear rama `feature/add-flow-components` desde `develop` (con los cambios previos integrados) e implementar `src/core/format/date.js` con `formatDate`, `dayKey` y fechas de calendario sin desfase (`Date.UTC` + `timeZone: 'UTC'`); verificar con pruebas de "2026-03-03" en zonas al oeste y al este de UTC y de fecha con hora en `America/Bogota`
-- [ ] 1.2 Implementar `groupLabel` ("Hoy", "Ayer" con `Intl.RelativeTimeFormat`, fecha larga para el resto), `setClock` y manejo de fechas inválidas con advertencia en desarrollo; verificar con pruebas de hoy, ayer, día lejano, reloj fijo en `es-CO` y `en-US`, y "no-es-fecha"
-- [ ] 1.3 Añadir la opción `signDisplay` a `formatMoney` sin alterar su comportamiento previo; verificar con pruebas de "+120.000", "−85.000" y las pruebas existentes en verde
-- [ ] 1.4 Documentar el módulo en `docs/date-format.md` (reloj inyectable, fechas de calendario frente a fechas con hora); verificar que los ejemplos corren tal como están escritos
+- [x] 1.1 Crear rama `feature/add-flow-components` desde `develop` (con los cambios previos integrados) e implementar `src/core/format/date.js` con `formatDate`, `dayKey` y fechas de calendario sin desfase (`Date.UTC` + `timeZone: 'UTC'`); verificar con pruebas de "2026-03-03" en zonas al oeste y al este de UTC y de fecha con hora en `America/Bogota`
+- [x] 1.2 Implementar `groupLabel` ("Hoy", "Ayer" con `Intl.RelativeTimeFormat`, fecha larga para el resto), `setClock` y manejo de fechas inválidas con advertencia en desarrollo; verificar con pruebas de hoy, ayer, día lejano, reloj fijo en `es-CO` y `en-US`, y "no-es-fecha"
+- [x] 1.3 Añadir la opción `signDisplay` a `formatMoney` sin alterar su comportamiento previo; verificar con pruebas de "+120.000", "−85.000" y las pruebas existentes en verde
+- [x] 1.4 Documentar el módulo en `docs/date-format.md` (reloj inyectable, fechas de calendario frente a fechas con hora); verificar que los ejemplos corren tal como están escritos
 
 ## 2. fin-otp-input
 
