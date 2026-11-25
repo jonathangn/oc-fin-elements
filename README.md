@@ -1,206 +1,280 @@
 # fin-elements
 
+**Accessible banking Web Components, built to work anywhere — including inside a framework you don't control.**
+
 [![CI](https://github.com/open-cells/fin-elements/actions/workflows/ci.yml/badge.svg)](https://github.com/open-cells/fin-elements/actions/workflows/ci.yml)
+[![Storybook](https://img.shields.io/badge/Storybook-%E2%80%94%20deploys%20from%20main-ff4785)](#storybook-on-github-pages)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Open source Web Components library (Lit 3) for banking and fintech user interfaces.
-
-`fin-elements` provides accessible, themeable, zero-framework-dependency Web Components designed to be used in any modern web application, including static HTML pages and Open Cells applications (such as the sibling `cells-wallet` project).
-
----
-
-## Features
-
-- **Standard Web Components**: Built with Lit 3, standard Custom Elements (`fin-*`), Shadow DOM, and composed/bubbling custom events.
-- **Pure JavaScript ES2022**: Clean, modular code with full JSDoc type annotations; no TypeScript build steps in runtime source.
-- **Design Tokens with Sass**: Two-tier token architecture (primitives and semantics) compiled into CSS custom properties (`--fin-*`) with light/dark theme support.
-- **Accessible (WCAG 2.1 AA)**: High-contrast ratios (4.5:1 text, 3:1 borders/focus), visible focus indicators, and full keyboard navigation.
-- **Interactive Storybook**: Component documentation catalog with automated accessibility audits (`addon-a11y`) and live theme/language switchers.
-- **Automated Quality Pipeline**: Vitest unit testing, ESLint flat configuration, Prettier, commitlint, Husky hooks, and GitHub Actions CI/CD.
+![fin-elements components in a wallet screen](docs/images/demo-light.png)
 
 ---
 
-## Installation
+## The problem
 
-Using `pnpm`:
+Fintech front-ends keep rebuilding the same small set of screens: a money input
+that formats while you type, an account card that must not leak a balance, a
+transaction row that says "expense" without relying on red. Generic component
+libraries either don't solve the domain (currency parsing, masked account
+numbers, OTP) or they solve it only for one framework.
+
+This library takes the constraint that matters in a bank migration: **the UI must
+run in a static page, in a React app, and inside Open Cells, from the same code**.
+That means standard Web Components, Shadow DOM, `fin-*` custom events that cross
+the shadow boundary, and design tokens as CSS custom properties — no framework
+runtime, no global store, no hidden coupling.
+
+It is also a deliberate exercise in doing the unglamorous parts properly:
+accessibility is part of "done", sensitive data never reaches the DOM, and every
+behaviour in the specs is covered by a test that fails when the behaviour breaks.
+
+## What's inside
+
+| Component          | Why it exists                                                                                |
+| :----------------- | :------------------------------------------------------------------------------------------- |
+| `fin-amount-input` | Formats thousands while typing, keeps an unformatted decimal `value`, validates `min`/`max`. |
+| `fin-account-card` | Masks the account number to its last four digits, hides the balance, re-masks on a timer.    |
+| `fin-input`        | Text field with label, hint, error and native validation, extensible for domain fields.      |
+| `fin-select`       | Accessible wrapper around the native `<select>`, so mobile keeps the system picker.          |
+| `fin-button`       | Variants, loading with a stable width, and real form submit/reset.                           |
+| `fin-alert`        | Severity roles, a distinct icon per variant, optional dismiss.                               |
+
+Plus the shared pieces they are built on: `FinFieldMixin` (label, hint, error,
+ARIA, form participation), `FinMessages` (i18n with `es`/`en`, overrides,
+parameters and plurals), `Intl`-based money and date utilities, and design tokens
+with light and dark themes.
+
+## Install
 
 ```bash
 pnpm add fin-elements
 ```
 
-Or using `npm`:
-
 ```bash
 npm install fin-elements
 ```
 
----
+`lit` is the only runtime dependency. `@open-cells/localize` is an optional peer
+dependency, needed only if you activate the Open Cells adapter.
 
-## Quick Start
+## Usage
 
-### 1. Zero-Framework HTML Usage
+### Plain HTML, no bundler
 
-Import the compiled stylesheet and JavaScript bundle:
+The library build keeps `lit` as an external dependency, so `dist/index.js` is for
+bundlers. For a page with no build step, use `dist/bundle.js`, which ships Lit
+inside and is the only file a `<script>` tag needs:
 
 ```html
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fin-UI Demo</title>
-    <!-- Load tokens stylesheet -->
-    <link rel="stylesheet" href="node_modules/fin-elements/dist/tokens.css" />
+    <link rel="stylesheet" href="./node_modules/fin-elements/dist/tokens.css" />
   </head>
   <body>
-    <!-- All registered components are immediately ready -->
-    <script type="module" src="node_modules/fin-elements/dist/index.js"></script>
+    <fin-account-card
+      name="Cuenta de ahorros"
+      type="savings"
+      number="1234567890124821"
+      balance="2350000"
+    ></fin-account-card>
+
+    <fin-amount-input label="Monto" name="amount" max="500000" required></fin-amount-input>
+
+    <fin-button type="submit">Transferir</fin-button>
+
+    <script type="module" src="./node_modules/fin-elements/dist/bundle.js"></script>
   </body>
 </html>
 ```
 
-### 2. Loading Individual Components (Tree Shaking)
+### With a bundler, importing only what you use
 
 ```javascript
 import 'fin-elements/tokens.css';
-import 'fin-elements/fin-button';
+import 'fin-elements/fin-amount-input';
 ```
 
----
+Every component has its own entry point and registers itself on import.
 
-## Theming
+### Reading values
 
-`fin-elements` uses CSS custom properties `--fin-*`. Themes can be controlled dynamically:
+Events bubble and are composed, so a listener in the page sees them even though
+the controls live in shadow roots:
 
-- **Light theme (default)**: Applied to `:root` or via container attribute `data-fin-theme="light"`.
-- **Dark theme**: Applied via `data-fin-theme="dark"` or automatically through system `prefers-color-scheme: dark` when no explicit attribute is present.
-- **Custom Overrides**: Override any token on any parent container:
+```javascript
+const amount = document.querySelector('fin-amount-input');
+
+amount.addEventListener('fin-input', (event) => {
+  event.detail.value; // "1250000"  (no formatting)
+  event.detail.numericValue; // 1250000
+});
+
+amount.addEventListener('fin-change', (event) => {
+  // confirmed on blur
+});
+```
+
+Forms work as you would expect: fields participate through `ElementInternals`, so
+`FormData` and `form.reset()` behave normally.
+
+### Theming
+
+Override any token on any ancestor. The theme follows `data-fin-theme` and
+`prefers-color-scheme`:
 
 ```css
-.my-card {
+.my-wallet {
   --fin-color-primary: #0284c7;
-  --fin-border-radius-md: 12px;
+  --fin-border-radius-lg: 16px;
 }
 ```
 
----
+![The same screen in the dark theme](docs/images/demo-dark.png)
 
-## Components
+### Language
 
-| Component    | What it does                                                                        | Entry point               |
-| :----------- | :---------------------------------------------------------------------------------- | :------------------------ |
-| `fin-button` | Button with primary, secondary, ghost and danger variants, loading and form submit. | `fin-elements/fin-button` |
-| `fin-input`  | Text field with label, hint, error, native validation and password toggle.          | `fin-elements/fin-input`  |
-| `fin-select` | Select that wraps the native `<select>` to keep keyboard and mobile behaviour.      | `fin-elements/fin-select` |
-| `fin-alert`  | Info, success, warning and error messages with severity roles and dismiss.          | `fin-elements/fin-alert`  |
+Text comes from `es` and `en` catalogs; the language is resolved from the closest
+`lang` attribute, then `<html lang>`. Override any key without redefining the
+rest:
 
 ```html
-<fin-account-card
-  name="Cuenta de ahorros"
-  type="savings"
-  number="1234567890124821"
-  balance="2350000"
-></fin-account-card>
-
-<fin-amount-input label="Monto" name="amount" max="500000" required></fin-amount-input>
-
-<fin-alert variant="warning">Verifica el monto antes de continuar.</fin-alert>
-<fin-button type="submit">Enviar</fin-button>
+<section lang="en">
+  <fin-amount-input
+    label="Amount"
+    currency="USD"
+    locale="en-US"
+    .messages=${{ 'error-max': 'That is more than your available balance' }}
+  ></fin-amount-input>
+</section>
 ```
 
-### Events
+## Architecture decisions
 
-Every component emits `fin-*` events that bubble and are composed, so they cross
-shadow boundaries and reach a listener in the page:
+These are the choices worth arguing about, and why they went the way they did.
 
-| Event         | Emitted by  | `detail`    |
-| :------------ | :---------- | :---------- |
-| `fin-input`   | fields      | `{ value }` |
-| `fin-change`  | fields      | `{ value }` |
-| `fin-dismiss` | `fin-alert` | none        |
+**Custom elements, not a framework wrapper.** The consumer is a bank migration
+where the host app may change. A custom element is the only contract that
+survives that. The cost is that styling crosses shadow boundaries only through
+CSS custom properties and `::part`, so the token layer is designed first.
 
-### Internationalization
+**Tokens in two layers.** Primitives (`--fin-color-blue-600`) are never used by
+components; only semantic tokens (`--fin-color-text`, `--fin-color-error-border`)
+are. That is what makes dark mode a token swap rather than a component rewrite,
+and it is enforced by contrast tests that read the real computed values.
 
-Components ship `es` and `en` messages and resolve the language from the closest
-`lang` attribute, then `<html lang>`. Override any key with the `messages`
-property, or activate the optional Open Cells adapter:
+**A small i18n controller instead of `@lit/localize`.** `@lit/localize` assumes
+one active language per application. Here the language can vary per container,
+which matters when a page embeds a widget in another language. The controller
+resolves `messages` → external resolver → active catalog → `es` → key, and it
+supports `{name}` parameters and plural suffixes without adding a runtime
+dependency.
 
-```javascript
-import 'fin-elements/open-cells';
+**The core never imports the host app's tooling.** `@open-cells/localize` is
+reached only through the optional `fin-elements/open-cells` entry point, via an
+inverted dependency (`setMessageResolver`). The library works with zero knowledge
+of Open Cells, and the adapter never fetches resources on its own.
+
+**Sensitive data is a rendering constraint, not a style.** `fin-account-card`
+writes only the masked number and the hidden balance to the DOM; the full number
+and the real balance exist only as properties. Tests assert the full number and
+amount never appear in the shadow tree. It is presentation-layer protection —
+real protection belongs to the backend — but it survives screenshots, DOM
+inspection and screen readers.
+
+**Money and dates come from `Intl`, not a library.** Currency separators, decimal
+digits and localized names are derived from `Intl`, and calendar dates are built
+with `Date.UTC` so a browser west of UTC still shows March 3rd, not March 2nd.
+Parsing follows the locale strictly and rejects ambiguous input instead of
+guessing, because a silently wrong amount is worse than a visible error.
+
+**Validation is native where possible.** Fields wrap real `<input>` and
+`<select>` elements and report validity through `ElementInternals`. A component's
+own error appears only after interaction, and an error set by the consumer always
+wins.
+
+## Accessibility
+
+WCAG 2.1 AA is part of the definition of done, not a follow-up ticket.
+
+- **Contrast** is asserted against the real computed styles, per theme. Tests
+  caught a ghost button at 2.5:1 on the dark surface, which was fixed in the
+  component rather than the test.
+- **Not colour alone**: the error state adds a thicker dashed border and an icon;
+  alerts add a distinct icon and a translated hidden type; income and expense
+  carry signs.
+- **Announcements**: error regions are persistent `aria-live` nodes whose content
+  changes, so screen readers announce updates. The account card announces
+  visibility changes but not automatic re-masking.
+- **Keyboard**: visible focus rings from tokens, no focus traps, and selection
+  controls that do not nest interactive elements.
+- **Automated checks**: every component suite runs `axe-core` in light and dark
+  themes and fails on any violation, and Storybook runs its a11y panel per story.
+
+## Quality pipeline
+
+```bash
+pnpm run lint        # ESLint (lit, web components, JSDoc rules)
+pnpm run format:check
+pnpm test            # Vitest in a real browser (Chromium via Playwright)
+pnpm run build       # tokens, locales.json and the library bundle
+pnpm run build-storybook
 ```
 
-See [docs/i18n.md](docs/i18n.md) and [docs/open-cells.md](docs/open-cells.md).
+277 tests run in a real browser, because computed styles and Shadow DOM behaviour
+cannot be trusted in a simulated DOM. CI runs lint, formatting, tests, the
+library build and the Storybook build on every pull request into `develop` or
+`main`.
 
----
+### Try it locally
 
-## Development Scripts
+```bash
+pnpm install
+pnpm run build
+pnpm run preview   # serves the demo at /examples/index.html
+pnpm run storybook # component catalog with theme and language switchers
+```
 
-| Command                    | Description                                                                 |
-| :------------------------- | :-------------------------------------------------------------------------- |
-| `pnpm install`             | Install development dependencies                                            |
-| `pnpm run build`           | Compile SCSS tokens to `dist/tokens.css` and build library bundle with Vite |
-| `pnpm run build:tokens`    | Compile SCSS tokens only                                                    |
-| `pnpm run build:locales`   | Generate `dist/locales/locales.json` from the component catalogs            |
-| `pnpm run build:manifest`  | Generate `custom-elements.json` from JSDoc for the Storybook API tables     |
-| `pnpm run test`            | Run unit and token contrast tests with Vitest                               |
-| `pnpm run test:coverage`   | Run tests with V8 coverage report                                           |
-| `pnpm run lint`            | Check code quality with ESLint                                              |
-| `pnpm run format`          | Format files with Prettier                                                  |
-| `pnpm run format:check`    | Check code formatting compliance                                            |
-| `pnpm run storybook`       | Launch local Storybook documentation server on port 6006                    |
-| `pnpm run build-storybook` | Build static Storybook site to `storybook-static/`                          |
-| `pnpm run preview`         | Serve the built library and `examples/index.html` with Vite preview         |
+## Documentation
 
-### Try it without a framework
+| Document                                                 | Contents                                                                             |
+| :------------------------------------------------------- | :----------------------------------------------------------------------------------- |
+| Storybook                                                | Component catalog with a11y checks; deploys to GitHub Pages from `main` (see below). |
+| [docs/component-template.md](docs/component-template.md) | How to add a component, including the field base.                                    |
+| [docs/i18n.md](docs/i18n.md)                             | Language resolution, overrides, plurals, custom resolvers.                           |
+| [docs/money-format.md](docs/money-format.md)             | Formatting, parsing rules and separator ambiguity.                                   |
+| [docs/date-format.md](docs/date-format.md)               | Calendar dates vs. dates with time, injectable clock.                                |
+| [docs/open-cells.md](docs/open-cells.md)                 | Using the library inside Open Cells.                                                 |
+| [CHANGELOG.md](CHANGELOG.md)                             | Release history.                                                                     |
 
-After `pnpm run build`, run `pnpm run preview` and open the printed URL. The example page at
-`/examples/index.html` loads the compiled bundle with a plain `<script type="module">` and no
-bundler.
+## Storybook on GitHub Pages
 
-### Storybook
-
-`pnpm run storybook` renders the component catalog with a global **Theme** (light/dark) and
-**Language** (es/en) switcher. Theme changes set `data-fin-theme` on the story document; language
-changes set `<html lang>`. The accessibility panel runs axe rules for every story.
-
----
-
-## Gitflow & Contribution Guide
-
-We follow standard **Gitflow**:
-
-- `main`: Production-ready releases.
-- `develop`: Integration branch.
-- `feature/*`: Feature development, branched from `develop` and merged back into `develop` via PR.
-- `release/*`: Release candidate preparation.
-- `hotfix/*`: Production fixes branched from `main`.
-
-### Conventional Commits
-
-Commit messages are enforced using commitlint:
-
-- `feat: <description>`: A new feature
-- `fix: <description>`: A bug fix
-- `docs: <description>`: Documentation changes
-- `test: <description>`: Adding or fixing tests
-- `chore: <description>`: Tooling, dependency, or config updates
-- `ci: <description>`: CI/CD configuration updates
-
----
-
-## GitHub Pages Deployment
-
-Storybook is deployed automatically on every push to `main` via
+`main` deploys Storybook to GitHub Pages through
 `.github/workflows/deploy-storybook.yml`, which lints, runs the tests and builds
-the static site before publishing it.
-
-Two repository settings are required once, and only the repository owner can do
-them:
+the static site before publishing. The site URL is the repository's Pages URL
+(`https://<owner>.github.io/fin-elements/`), available once the remote exists and
+Pages is enabled:
 
 - **Settings → Pages → Source: GitHub Actions**
-- Protect `main` and `develop` (branch protection or rulesets). The CI workflow
-  runs on every pull request into either branch.
+- Protect `main` and `develop`, since CI runs on pull requests into either branch.
 
-The workflow needs no secrets: it authenticates to Pages with the `GITHUB_TOKEN`
-through the `pages` and `id-token` permissions declared in the file. Asset URLs
-are relative, so the site works under the `/fin-elements/` subpath of a project
-site without further configuration.
+The workflow needs no secrets: it uses the `GITHUB_TOKEN` with the `pages` and
+`id-token` permissions declared in the file, and asset URLs are relative so the
+site works under the project subpath.
+
+## Project workflow
+
+The project is developed spec-first with OpenSpec: every feature starts as a
+change under `openspec/changes/`, its scenarios are written before the code, and
+the change is archived into `openspec/specs/` only when its tests pass. Branches
+follow Gitflow (`feature/*` from `develop`), commits follow Conventional Commits,
+and Husky runs linting and commit message checks on every commit.
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `pnpm run lint`, `pnpm test` and
+`pnpm run build` before opening a PR; the CI checks the same commands.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

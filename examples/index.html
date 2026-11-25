@@ -3,52 +3,61 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>fin-elements — Examples without framework</title>
-    <link rel="stylesheet" href="../dist/tokens.css" />
+    <title>fin-elements — Wallet demo without a framework</title>
+    <link rel="stylesheet" href="../tokens.css" />
     <style>
       body {
         font-family: var(--fin-font-family, system-ui, sans-serif);
-        background-color: var(--fin-color-surface, #ffffff);
-        color: var(--fin-color-text, #1e293b);
+        background-color: var(--fin-color-surface-subtle, #f8fafc);
+        color: var(--fin-color-text, #0f172a);
         margin: 0;
-        padding: 2rem;
+        padding: 2rem 1rem 4rem;
         line-height: 1.5;
       }
 
       main {
-        max-width: 40rem;
+        max-width: 34rem;
         margin: 0 auto;
         display: grid;
-        gap: 1.5rem;
+        gap: 1.75rem;
       }
 
-      section {
+      header h1 {
+        margin: 0 0 0.25rem;
+        font-size: 1.5rem;
+      }
+
+      header p {
+        margin: 0;
+        color: var(--fin-color-text-subtle, #475569);
+      }
+
+      .panel {
         display: grid;
         gap: 1rem;
-        padding: 1.5rem;
+        padding: 1.25rem;
+        background-color: var(--fin-color-surface, #fff);
         border: 1px solid var(--fin-color-border-subtle, #e2e8f0);
-        border-radius: 8px;
+        border-radius: 12px;
       }
 
       h2 {
         margin: 0;
-        font-size: 1rem;
+        font-size: 0.75rem;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.08em;
         color: var(--fin-color-text-subtle, #475569);
-      }
-
-      .row {
-        display: flex;
-        gap: 0.75rem;
-        flex-wrap: wrap;
-        align-items: center;
       }
 
       output {
+        display: block;
+        padding: 0.5rem 0.75rem;
         font-family: var(--fin-font-mono, monospace);
-        font-size: 0.875rem;
+        font-size: 0.8125rem;
         color: var(--fin-color-text-subtle, #475569);
+        background-color: var(--fin-color-surface-subtle, #f8fafc);
+        border-radius: 8px;
+        min-height: 1.5rem;
       }
     </style>
   </head>
@@ -56,56 +65,11 @@
     <main>
       <header>
         <h1>fin-elements</h1>
-        <p>Web Components without any framework. Every component below is a custom element.</p>
+        <p>A wallet screen built with custom elements and no framework.</p>
       </header>
 
-      <section>
-        <h2>Buttons</h2>
-        <div class="row">
-          <fin-button id="primary">Transferir</fin-button>
-          <fin-button variant="secondary">Cancelar</fin-button>
-          <fin-button variant="ghost">Ver más</fin-button>
-        </div>
-        <div class="row">
-          <fin-button id="submit" type="submit">Enviar formulario</fin-button>
-          <fin-button loading>Procesando</fin-button>
-        </div>
-        <output id="click-output">No clicks yet</output>
-      </section>
-
-      <section>
-        <h2>Form fields</h2>
-        <form id="demo-form">
-          <fin-input
-            label="Correo electrónico"
-            name="email"
-            type="email"
-            hint="Usamos tu correo solo para avisos de seguridad"
-            placeholder="nombre@dominio.com"
-            autocomplete="email"
-            required
-          ></fin-input>
-
-          <fin-input
-            label="Contraseña"
-            name="password"
-            type="password"
-            hint="Mínimo 8 caracteres"
-            required
-          ></fin-input>
-
-          <fin-select label="Tipo de cuenta" name="account" placeholder="Elige una cuenta">
-            <option value="savings">Cuenta de ahorros</option>
-            <option value="checking">Cuenta corriente</option>
-          </fin-select>
-
-          <fin-button type="submit">Enviar</fin-button>
-        </form>
-        <output id="form-output">FormData: —</output>
-      </section>
-
-      <section>
-        <h2>Accounts and amounts</h2>
+      <section class="panel">
+        <h2>Accounts</h2>
         <fin-account-card
           name="Cuenta de ahorros"
           type="savings"
@@ -113,7 +77,17 @@
           balance="2350000"
           selectable
         ></fin-account-card>
+        <fin-account-card
+          name="Tarjeta de crédito"
+          type="credit-card"
+          number="4000123456789010"
+          balance="-150000"
+          selectable
+        ></fin-account-card>
+      </section>
 
+      <section class="panel">
+        <h2>Transfer</h2>
         <fin-amount-input
           label="Monto a transferir"
           name="amount"
@@ -121,14 +95,17 @@
           max="500000"
           required
         ></fin-amount-input>
-
-        <output id="amount-output">fin-input: —</output>
+        <fin-select label="Cuenta de origen" name="account" placeholder="Elige una cuenta">
+          <option value="savings">Cuenta de ahorros</option>
+          <option value="checking">Cuenta corriente</option>
+        </fin-select>
+        <fin-button type="submit" id="transfer">Transferir</fin-button>
+        <output id="event-log">Events appear here</output>
       </section>
 
-      <section>
-        <h2>Alerts</h2>
-        <fin-alert variant="info">Tu sesión expira en 10 minutos.</fin-alert>
-        <fin-alert variant="success" heading="Transferencia programada">
+      <section class="panel">
+        <h2>Feedback</h2>
+        <fin-alert variant="success" heading="Transferencia programada" dismissible>
           El dinero llegará mañana antes de las 6 p. m.
         </fin-alert>
         <fin-alert variant="warning">Verifica el monto antes de continuar.</fin-alert>
@@ -139,37 +116,38 @@
     </main>
 
     <script type="module">
-      import '../dist/index.js';
+      import './fin-elements.js';
 
-      const clickOutput = document.querySelector('#click-output');
-      document.querySelector('#primary').addEventListener('click', () => {
-        clickOutput.textContent = `Clicked at ${new Date().toLocaleTimeString()}`;
+      const log = document.querySelector('#event-log');
+      const show = (message) => {
+        log.textContent = message;
+      };
+
+      const amount = document.querySelector('fin-amount-input');
+      amount.addEventListener('fin-change', (event) => {
+        show(
+          `fin-change → value="${event.detail.value}" numericValue=${event.detail.numericValue}`
+        );
       });
 
-      const form = document.querySelector('#demo-form');
-      const formOutput = document.querySelector('#form-output');
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const data = new FormData(form);
-        formOutput.textContent = `FormData: ${[...data.entries()]
-          .map(([key, value]) => `${key}=${value}`)
-          .join(', ')}`;
+      document.querySelectorAll('fin-account-card').forEach((card) => {
+        card.addEventListener('fin-visibility-change', (event) => {
+          show(`fin-visibility-change → visible=${event.detail.visible}`);
+        });
       });
 
-      const amount = document.querySelector('fin-amount-input[name="amount"]');
-      const amountOutput = document.querySelector('#amount-output');
-      amount.addEventListener('fin-input', (event) => {
-        amountOutput.textContent = `fin-input: value=${event.detail.value}, numericValue=${event.detail.numericValue}`;
+      const group = document.querySelectorAll('fin-account-card');
+      group.forEach((card) => {
+        card.addEventListener('fin-selected-change', (event) => {
+          group.forEach((other) => {
+            other.selected = other === card && event.detail.selected;
+          });
+          show(`fin-selected-change → selected=${event.detail.selected}`);
+        });
       });
 
-      const card = document.querySelector('fin-account-card');
-      card.addEventListener('fin-visibility-change', (event) => {
-        amountOutput.textContent = `fin-visibility-change: visible=${event.detail.visible}`;
-      });
-
-      const email = form.querySelector('fin-input[name="email"]');
-      email.addEventListener('fin-change', (event) => {
-        formOutput.textContent = `fin-change from ${event.target.name}: "${event.detail.value}"`;
+      document.querySelector('#transfer').addEventListener('click', () => {
+        show(`click → amount="${amount.value}" (valid: ${amount.checkValidity()})`);
       });
     </script>
   </body>

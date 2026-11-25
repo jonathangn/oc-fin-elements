@@ -18,6 +18,7 @@
       "default": "./dist/index.js"
     },
     "./tokens.css": "./dist/tokens.css",
+    "./bundle.js": "./dist/bundle.js",
     "./open-cells": {
       "import": "./dist/open-cells.js",
       "default": "./dist/open-cells.js"

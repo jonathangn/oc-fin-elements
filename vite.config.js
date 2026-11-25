@@ -79,6 +79,17 @@ function examplesPagePlugin() {
           });
         }
       }
+      // Also publish the self-contained bundle at the package root, so a plain
+      // HTML page can load it with a script tag: dist/bundle.js.
+      const rootBundle = result.output.find((item) => item.type === 'chunk' && item.isEntry);
+      if (rootBundle) {
+        this.emitFile({
+          type: 'asset',
+          fileName: 'bundle.js',
+          source: rootBundle.code,
+        });
+      }
+
       const source = readFileSync(resolve(root, 'examples/index.html'), 'utf8');
       this.emitFile({
         type: 'asset',
