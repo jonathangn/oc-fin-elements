@@ -9,14 +9,14 @@
 
 ## 2. fin-otp-input
 
-- [ ] 2.1 Implementar `fin-otp-input` sobre `FinFieldMixin` con un único `<input>` (`autocomplete="one-time-code"`, `inputmode="numeric"`, `maxlength`), `length` de 4 a 8 y casillas visuales; verificar con pruebas de render por defecto, estructura accesible (un solo campo) y límites de `length`
-- [ ] 2.2 Implementar sanitización de dígitos y truncado en `input` y `paste` (espacios, guiones y texto con ruido); verificar con pruebas de "12ab34", "1234567", "123 456" y "Tu código es 482913"
-- [ ] 2.3 Implementar la casilla activa desde `selectionStart`, el mapeo de `pointerdown` a casilla y el ocultamiento del caret; verificar con pruebas de escritura progresiva, toque en una casilla y flechas, Inicio y Fin
-- [ ] 2.4 Implementar `fin-complete` (una vez por transición), `fin-input`/`fin-change`, `clear()`, `focus()` y deshabilitado; verificar con pruebas de completar, borrar y completar de nuevo, y de `clear()` con foco devuelto
-- [ ] 2.5 Implementar `masked` (puntos, `type="password"`, atributos contra gestores de contraseñas) y estado de error con borde e icono; verificar con una prueba de que el DOM visible no contiene los dígitos y de que el error se anuncia
-- [ ] 2.6 Implementar validación de longitud (`required`, `error-incomplete` tras `blur`) y descripción accesible `digit-count`, con claves `fin-otp-input.*` en `es` y `en`; verificar con pruebas de cada mensaje, idioma `en` y paridad de `locales.json`
-- [ ] 2.7 Participación en formularios (`FormData`, `reset`), estilos con tokens, objetivo táctil de 44 px y `prefers-reduced-motion`; verificar con pruebas de `FormData`, contraste en ambos temas y axe sin violaciones
-- [ ] 2.8 Story `fin-otp-input.stories.js` (longitudes, error, enmascarado, deshabilitado, tema oscuro, idioma) con JSDoc de API pública y ejemplo de patrón "limpiar tras código rechazado"; verificar `pnpm run build-storybook`
+- [x] 2.1 Implementar `fin-otp-input` sobre `FinFieldMixin` con un único `<input>` (`autocomplete="one-time-code"`, `inputmode="numeric"`, `maxlength`), `length` de 4 a 8 y casillas visuales; verificar con pruebas de render por defecto, estructura accesible (un solo campo) y límites de `length`
+- [x] 2.2 Implementar sanitización de dígitos y truncado en `input` y `paste` (espacios, guiones y texto con ruido); verificar con pruebas de "12ab34", "1234567", "123 456" y "Tu código es 482913"
+- [x] 2.3 Implementar la casilla activa desde `selectionStart`, el mapeo de `pointerdown` a casilla y el ocultamiento del caret; verificar con pruebas de escritura progresiva, toque en una casilla y flechas, Inicio y Fin
+- [x] 2.4 Implementar `fin-complete` (una vez por transición), `fin-input`/`fin-change`, `clear()`, `focus()` y deshabilitado; verificar con pruebas de completar, borrar y completar de nuevo, y de `clear()` con foco devuelto
+- [x] 2.5 Implementar `masked` (puntos, `type="password"`, atributos contra gestores de contraseñas) y estado de error con borde e icono; verificar con una prueba de que el DOM visible no contiene los dígitos y de que el error se anuncia
+- [x] 2.6 Implementar validación de longitud (`required`, `error-incomplete` tras `blur`) y descripción accesible `digit-count`, con claves `fin-otp-input.*` en `es` y `en`; verificar con pruebas de cada mensaje, idioma `en` y paridad de `locales.json`
+- [x] 2.7 Participación en formularios (`FormData`, `reset`), estilos con tokens, objetivo táctil de 44 px y `prefers-reduced-motion`; verificar con pruebas de `FormData`, contraste en ambos temas y axe sin violaciones
+- [x] 2.8 Story `fin-otp-input.stories.js` (longitudes, error, enmascarado, deshabilitado, tema oscuro, idioma) con JSDoc de API pública y ejemplo de patrón "limpiar tras código rechazado"; verificar `pnpm run build-storybook`
 
 ## 3. fin-transaction-list
 
