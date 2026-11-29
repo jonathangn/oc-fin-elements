@@ -30,14 +30,17 @@ behaviour in the specs is covered by a test that fails when the behaviour breaks
 
 ## What's inside
 
-| Component          | Why it exists                                                                                |
-| :----------------- | :------------------------------------------------------------------------------------------- |
-| `fin-amount-input` | Formats thousands while typing, keeps an unformatted decimal `value`, validates `min`/`max`. |
-| `fin-account-card` | Masks the account number to its last four digits, hides the balance, re-masks on a timer.    |
-| `fin-input`        | Text field with label, hint, error and native validation, extensible for domain fields.      |
-| `fin-select`       | Accessible wrapper around the native `<select>`, so mobile keeps the system picker.          |
-| `fin-button`       | Variants, loading with a stable width, and real form submit/reset.                           |
-| `fin-alert`        | Severity roles, a distinct icon per variant, optional dismiss.                               |
+| Component              | Why it exists                                                                                |
+| :--------------------- | :------------------------------------------------------------------------------------------- |
+| `fin-amount-input`     | Formats thousands while typing, keeps an unformatted decimal `value`, validates `min`/`max`. |
+| `fin-account-card`     | Masks the account number to its last four digits, hides the balance, re-masks on a timer.    |
+| `fin-otp-input`        | One-time code with a single native input, visual boxes, SMS autofill and paste cleanup.      |
+| `fin-transaction-list` | Movements grouped by day, signed amounts, loading/empty/error states, optional selection.    |
+| `fin-stepper`          | Controlled step progress that announces the current step and links back to completed ones.   |
+| `fin-input`            | Text field with label, hint, error and native validation, extensible for domain fields.      |
+| `fin-select`           | Accessible wrapper around the native `<select>`, so mobile keeps the system picker.          |
+| `fin-button`           | Variants, loading with a stable width, and real form submit/reset.                           |
+| `fin-alert`            | Severity roles, a distinct icon per variant, optional dismiss.                               |
 
 Plus the shared pieces they are built on: `FinFieldMixin` (label, hint, error,
 ARIA, form participation), `FinMessages` (i18n with `es`/`en`, overrides,

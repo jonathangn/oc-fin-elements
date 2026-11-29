@@ -39,10 +39,10 @@
 
 ## 5. Integración
 
-- [ ] 5.1 Registrar los tres componentes en `src/index.js` y como exports por componente, y regenerar `locales.json`; verificar con una prueba que importa el punto de entrada y comprueba `customElements.get` de los tres tags y con la prueba de paridad de claves
-- [ ] 5.2 Actualizar `README.md` y `docs/open-cells.md` con ejemplos de página que enlaza canales con `fin-otp-input`, `fin-transaction-list` y `fin-stepper`; verificar que los ejemplos funcionan en `examples/index.html`
+- [x] 5.1 Registrar los tres componentes en `src/index.js` y como exports por componente, y regenerar `locales.json`; verificar con una prueba que importa el punto de entrada y comprueba `customElements.get` de los tres tags y con la prueba de paridad de claves
+- [x] 5.2 Actualizar `README.md` y `docs/open-cells.md` con ejemplos de página que enlaza canales con `fin-otp-input`, `fin-transaction-list` y `fin-stepper`; verificar que los ejemplos funcionan en `examples/index.html`
 - [ ] 5.3 Revisión manual en Safari iOS y Chrome Android (autocompletado de SMS, pegado, toque en casillas, teclado numérico) y con un lector de pantalla (VoiceOver o NVDA) para OTP, lista y stepper; registrar el resultado en el PR y verificar que no queda ningún caso abierto o que se documenta como limitación conocida
-- [ ] 5.4 Verificación final: ejecutar `pnpm run lint`, `pnpm run format:check`, `pnpm test`, `pnpm run build` y `pnpm run build-storybook`; verificar que todo termina en verde localmente y en GitHub Actions
+- [x] 5.4 Verificación final: ejecutar `pnpm run lint`, `pnpm run format:check`, `pnpm test`, `pnpm run build` y `pnpm run build-storybook`; verificar que todo termina en verde localmente y en GitHub Actions
 
 ## Workflow follow-up
 

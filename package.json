@@ -47,6 +47,18 @@
     "./fin-account-card": {
       "import": "./dist/fin-account-card.js",
       "default": "./dist/fin-account-card.js"
+    },
+    "./fin-otp-input": {
+      "import": "./dist/fin-otp-input.js",
+      "default": "./dist/fin-otp-input.js"
+    },
+    "./fin-transaction-list": {
+      "import": "./dist/fin-transaction-list.js",
+      "default": "./dist/fin-transaction-list.js"
+    },
+    "./fin-stepper": {
+      "import": "./dist/fin-stepper.js",
+      "default": "./dist/fin-stepper.js"
     }
   },
   "files": [

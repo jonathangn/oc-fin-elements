@@ -4,7 +4,10 @@ import { FinAmountInput } from '../src/components/fin-amount-input/fin-amount-in
 import { FinAccountCard } from '../src/components/fin-account-card/fin-account-card.js';
 import { FinButton } from '../src/components/fin-button/fin-button.js';
 import { FinInput } from '../src/components/fin-input/fin-input.js';
+import { FinOtpInput } from '../src/components/fin-otp-input/fin-otp-input.js';
 import { FinSelect } from '../src/components/fin-select/fin-select.js';
+import { FinStepper } from '../src/components/fin-stepper/fin-stepper.js';
+import { FinTransactionList } from '../src/components/fin-transaction-list/fin-transaction-list.js';
 import * as entry from '../src/index.js';
 
 const TAGS = {
@@ -14,6 +17,9 @@ const TAGS = {
   'fin-alert': FinAlert,
   'fin-amount-input': FinAmountInput,
   'fin-account-card': FinAccountCard,
+  'fin-otp-input': FinOtpInput,
+  'fin-transaction-list': FinTransactionList,
+  'fin-stepper': FinStepper,
 };
 
 describe('package entry point', () => {

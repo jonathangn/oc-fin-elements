@@ -88,6 +88,7 @@
 
       <section class="panel">
         <h2>Transfer</h2>
+        <fin-stepper id="transfer-stepper"></fin-stepper>
         <fin-amount-input
           label="Monto a transferir"
           name="amount"
@@ -101,6 +102,22 @@
         </fin-select>
         <fin-button type="submit" id="transfer">Transferir</fin-button>
         <output id="event-log">Events appear here</output>
+      </section>
+
+      <section class="panel">
+        <h2>Recent movements</h2>
+        <fin-transaction-list id="movements" selectable></fin-transaction-list>
+      </section>
+
+      <section class="panel">
+        <h2>Verification</h2>
+        <fin-otp-input
+          id="otp"
+          label="Código de verificación"
+          name="otp"
+          hint="Te enviamos un código de 6 dígitos por SMS"
+        ></fin-otp-input>
+        <output id="otp-log">Escribe o pega el código</output>
       </section>
 
       <section class="panel">
@@ -148,6 +165,54 @@
 
       document.querySelector('#transfer').addEventListener('click', () => {
         show(`click → amount="${amount.value}" (valid: ${amount.checkValidity()})`);
+      });
+
+      const stepper = document.querySelector('#transfer-stepper');
+      stepper.steps = [
+        { id: 'amount', label: 'Monto' },
+        { id: 'destination', label: 'Destino' },
+        { id: 'confirm', label: 'Confirmar' },
+      ];
+      stepper.current = 1;
+      stepper.addEventListener('fin-step-select', (event) => {
+        stepper.current = event.detail.index;
+        show(`fin-step-select → index=${event.detail.index} id="${event.detail.id}"`);
+      });
+
+      const today = new Date();
+      const day = (offset) => {
+        const date = new Date(today);
+        date.setDate(date.getDate() + offset);
+        return date.toISOString().slice(0, 10);
+      };
+      const movements = document.querySelector('#movements');
+      movements.transactions = [
+        { id: 'tx-1', description: 'Supermercado Éxito', amount: '-85000', date: day(0) },
+        { id: 'tx-2', description: 'Nómina marzo', amount: '3200000', date: day(0) },
+        {
+          id: 'tx-3',
+          description: 'Transferencia a Ana',
+          amount: '-120000',
+          date: day(0),
+          status: 'pending',
+        },
+        { id: 'tx-4', description: 'Café de la esquina', amount: '-9500', date: day(-1) },
+        {
+          id: 'tx-5',
+          description: 'Pago tarjeta',
+          amount: '-450000',
+          date: day(-1),
+          status: 'failed',
+        },
+      ];
+      movements.addEventListener('fin-transaction-select', (event) => {
+        show(`fin-transaction-select → "${event.detail.transaction.description}"`);
+      });
+
+      const otp = document.querySelector('#otp');
+      const otpLog = document.querySelector('#otp-log');
+      otp.addEventListener('fin-complete', (event) => {
+        otpLog.textContent = `fin-complete → value="${event.detail.value}"`;
       });
     </script>
   </body>

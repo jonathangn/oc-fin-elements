@@ -120,3 +120,90 @@ resources arrive.
 full number and the hidden balance are never written to the DOM, so page
 screenshots, DOM inspection and assistive technology do not expose them. This is
 a presentation-layer protection: real protection belongs to your backend.
+
+## A login, a movement list and a transfer flow
+
+The three flow components are presentational too: the page owns the data, the
+channel calls and the current step. `fin-stepper` is controlled, so the router or
+the page state stays the single source of truth.
+
+```javascript
+// login-page.js
+import { PageController } from '@open-cells/page-controller';
+import 'fin-elements/fin-otp-input';
+
+export class LoginPage extends PageController {
+  static properties = { error: { type: String } };
+
+  constructor() {
+    super();
+    this.error = '';
+    this.addEventListener('fin-complete', async (event) => {
+      const accepted = await this.channels.verifyOtp.publish(event.detail.value);
+      if (!accepted) {
+        this.error = 'Código incorrecto';
+        event.target.clear();
+      }
+    });
+  }
+}
+```
+
+```html
+<fin-otp-input
+  label="Código de verificación"
+  name="otp"
+  required
+  error="${this.error}"
+></fin-otp-input>
+```
+
+`clear()` empties the code, drops the component's own error and returns focus, so
+a rejected code never leaves the person hunting for the field.
+
+```javascript
+// dashboard-page.js
+import { PageController } from '@open-cells/page-controller';
+import 'fin-elements/fin-transaction-list';
+
+export class DashboardPage extends PageController {
+  static properties = {
+    transactions: { type: Array },
+    loading: { type: Boolean },
+    error: { type: String },
+  };
+
+  constructor() {
+    super();
+    this.transactions = [];
+    this.loading = true;
+    this.error = '';
+    this.load();
+    this.addEventListener('fin-transaction-select', (event) => {
+      this.channels.openMovement.publish(event.detail.transaction.id);
+    });
+    this.addEventListener('fin-retry', () => this.load());
+  }
+}
+```
+
+```html
+<fin-transaction-list
+  .transactions="${this.transactions}"
+  ?loading="${this.loading}"
+  error="${this.error}"
+  selectable
+></fin-transaction-list>
+```
+
+`error` is text the page already translated; the component does not know your
+error codes. Loading, error and empty are exclusive states, and the list never
+shows stale movements while an error is present.
+
+```html
+<fin-stepper .steps="${this.steps}" current="${this.current}"></fin-stepper>
+```
+
+Assigning `current` is the only thing that moves the flow: activating a completed
+step emits `fin-step-select` with `{ index, id }`, and the page decides whether to
+go back.
