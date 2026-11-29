@@ -20,13 +20,13 @@
 
 ## 3. fin-transaction-list
 
-- [ ] 3.1 Implementar `fin-transaction-list` con agrupación por día (cálculo en `willUpdate`, `repeat` con clave `id`), encabezados de grupo y partes CSS; verificar con pruebas de dos días, orden respetado con días intercalados y etiquetas "Hoy"/"Ayer" con reloj fijo
-- [ ] 3.2 Implementar el monto firmado con icono y texto oculto de tipo (`signDisplay`), y las etiquetas de estado pendiente y fallido; verificar con pruebas de ingreso, egreso, sin estado y pendiente en `es` y `en`
-- [ ] 3.3 Implementar estados excluyentes (carga con esqueleto y `role="status"`, vacío con slot, error con `fin-alert` y reintento `fin-retry`); verificar con pruebas de cada estado, prioridad `loading` > `error` > vacío y de que no se muestran movimientos con `error`
-- [ ] 3.4 Implementar `selectable` (botones con `aria-label` de `row-label`, `fin-transaction-select`) y orden de lectura de filas no seleccionables; verificar con pruebas de teclado, de filas no enfocables sin `selectable` y del nombre accesible de una fila
-- [ ] 3.5 Definir las claves `fin-transaction-list.*` en `es` y `en`, estilos con tokens, foco visible, responsive móvil y `content-visibility` por grupo; verificar con paridad de `locales.json`, contraste en ambos temas y axe sin violaciones
-- [ ] 3.6 Prueba de rendimiento acotado con 200 movimientos; verificar que el render completo termina dentro de un presupuesto razonable en Chromium y documentar el límite en la story
-- [ ] 3.7 Story `fin-transaction-list.stories.js` (con datos, carga, vacío, error, seleccionable, 200 movimientos, tema oscuro, idioma) con JSDoc de API pública; verificar `pnpm run build-storybook`
+- [x] 3.1 Implementar `fin-transaction-list` con agrupación por día (cálculo en `willUpdate`, `repeat` con clave `id`), encabezados de grupo y partes CSS; verificar con pruebas de dos días, orden respetado con días intercalados y etiquetas "Hoy"/"Ayer" con reloj fijo
+- [x] 3.2 Implementar el monto firmado con icono y texto oculto de tipo (`signDisplay`), y las etiquetas de estado pendiente y fallido; verificar con pruebas de ingreso, egreso, sin estado y pendiente en `es` y `en`
+- [x] 3.3 Implementar estados excluyentes (carga con esqueleto y `role="status"`, vacío con slot, error con `fin-alert` y reintento `fin-retry`); verificar con pruebas de cada estado, prioridad `loading` > `error` > vacío y de que no se muestran movimientos con `error`
+- [x] 3.4 Implementar `selectable` (botones con `aria-label` de `row-label`, `fin-transaction-select`) y orden de lectura de filas no seleccionables; verificar con pruebas de teclado, de filas no enfocables sin `selectable` y del nombre accesible de una fila
+- [x] 3.5 Definir las claves `fin-transaction-list.*` en `es` y `en`, estilos con tokens, foco visible, responsive móvil y `content-visibility` por grupo; verificar con paridad de `locales.json`, contraste en ambos temas y axe sin violaciones
+- [x] 3.6 Prueba de rendimiento acotado con 200 movimientos; verificar que el render completo termina dentro de un presupuesto razonable en Chromium y documentar el límite en la story
+- [x] 3.7 Story `fin-transaction-list.stories.js` (con datos, carga, vacío, error, seleccionable, 200 movimientos, tema oscuro, idioma) con JSDoc de API pública; verificar `pnpm run build-storybook`
 
 ## 4. fin-stepper
 
