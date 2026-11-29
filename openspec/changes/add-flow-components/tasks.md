@@ -30,12 +30,12 @@
 
 ## 4. fin-stepper
 
-- [ ] 4.1 Implementar `fin-stepper` controlado con `steps`, `current`, estados derivados, indicadores distintos por estado, `<nav>` con `<ol>` y `aria-current="step"`; verificar con pruebas de segundo paso de tres, un único `aria-current` y nombres con estado en `es`
-- [ ] 4.2 Implementar navegación a pasos completados (`fin-step-select`), pasos actual y pendientes no interactivos, y valores fuera de rango con advertencia; verificar con pruebas de volver al primer paso, intento sobre un paso pendiente, `current="7"` con 3 pasos y `steps` vacío
-- [ ] 4.3 Implementar la región `aria-live` que anuncia el cambio de paso sin anunciar la primera renderización; verificar con pruebas de avanzar de 0 a 1 y de primera renderización vacía
-- [ ] 4.4 Implementar el resumen compacto con container queries y barra de progreso; verificar con pruebas en contenedores de 320 px y de escritorio y sin desplazamiento horizontal en 320 px
-- [ ] 4.5 Definir las claves `fin-stepper.*` en `es` y `en`, estilos con tokens y foco visible; verificar con paridad de `locales.json`, resumen "Step 2 of 3" en inglés, contraste en ambos temas y axe sin violaciones
-- [ ] 4.6 Story `fin-stepper.stories.js` (3 pasos, cada paso actual, navegación hacia atrás controlada por el consumidor, móvil, tema oscuro, idioma) con JSDoc de API pública y nota sobre gestión del foco por la página; verificar `pnpm run build-storybook`
+- [x] 4.1 Implementar `fin-stepper` controlado con `steps`, `current`, estados derivados, indicadores distintos por estado, `<nav>` con `<ol>` y `aria-current="step"`; verificar con pruebas de segundo paso de tres, un único `aria-current` y nombres con estado en `es`
+- [x] 4.2 Implementar navegación a pasos completados (`fin-step-select`), pasos actual y pendientes no interactivos, y valores fuera de rango con advertencia; verificar con pruebas de volver al primer paso, intento sobre un paso pendiente, `current="7"` con 3 pasos y `steps` vacío
+- [x] 4.3 Implementar la región `aria-live` que anuncia el cambio de paso sin anunciar la primera renderización; verificar con pruebas de avanzar de 0 a 1 y de primera renderización vacía
+- [x] 4.4 Implementar el resumen compacto con container queries y barra de progreso; verificar con pruebas en contenedores de 320 px y de escritorio y sin desplazamiento horizontal en 320 px
+- [x] 4.5 Definir las claves `fin-stepper.*` en `es` y `en`, estilos con tokens y foco visible; verificar con paridad de `locales.json`, resumen "Step 2 of 3" en inglés, contraste en ambos temas y axe sin violaciones
+- [x] 4.6 Story `fin-stepper.stories.js` (3 pasos, cada paso actual, navegación hacia atrás controlada por el consumidor, móvil, tema oscuro, idioma) con JSDoc de API pública y nota sobre gestión del foco por la página; verificar `pnpm run build-storybook`
 
 ## 5. Integración
 
