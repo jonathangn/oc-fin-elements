@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { html, render } from 'lit';
+import { userEvent } from 'vitest/browser';
 import '../src/components/fin-otp-input/fin-otp-input.js';
 import { applyTheme, expectNoViolations, resetTheme } from './helpers/a11y.js';
 
@@ -262,6 +263,21 @@ describe('fin-otp-input: events', () => {
 });
 
 describe('fin-otp-input: clear and focus', () => {
+  it('removes the last digit with Backspace', async () => {
+    const el = await mount(html`<fin-otp-input label="Código"></fin-otp-input>`);
+    await type(el, '123');
+    inputOf(el).focus();
+    inputOf(el).setSelectionRange(3, 3);
+    await userEvent.keyboard('{Backspace}');
+    await el.updateComplete;
+    expect(el.value).toBe('12');
+    expect(
+      boxesOf(el)
+        .map((box) => box.textContent)
+        .join('')
+    ).toBe('12');
+  });
+
   it('empties the code and returns focus', async () => {
     const el = await mount(html`<fin-otp-input label="Código" value="123456"></fin-otp-input>`);
     el.clear();
