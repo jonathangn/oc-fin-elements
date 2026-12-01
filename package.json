@@ -139,11 +139,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/open-cells/fin-elements.git"
+    "url": "git+https://github.com/jonathangn/oc-fin-elements.git"
   },
   "bugs": {
-    "url": "https://github.com/open-cells/fin-elements/issues"
+    "url": "https://github.com/jonathangn/oc-fin-elements/issues"
   },
-  "homepage": "https://github.com/open-cells/fin-elements#readme",
+  "homepage": "https://github.com/jonathangn/oc-fin-elements#readme",
   "customElements": "custom-elements.json"
 }

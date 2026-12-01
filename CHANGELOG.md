@@ -39,5 +39,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Initial project scaffolding: Vite library build, design tokens, Vitest browser
   suite, Storybook, lint and formatting pipeline, and GitHub Actions CI.
 
-[Unreleased]: https://github.com/open-cells/fin-elements/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/open-cells/fin-elements/releases/tag/v0.1.0
+[Unreleased]: https://github.com/jonathangn/oc-fin-elements/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/jonathangn/oc-fin-elements/releases/tag/v0.1.0

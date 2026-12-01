@@ -2,7 +2,7 @@
 
 **Accessible banking Web Components, built to work anywhere — including inside a framework you don't control.**
 
-[![CI](https://github.com/open-cells/fin-elements/actions/workflows/ci.yml/badge.svg)](https://github.com/open-cells/fin-elements/actions/workflows/ci.yml)
+[![CI](https://github.com/jonathangn/oc-fin-elements/actions/workflows/ci.yml/badge.svg)](https://github.com/jonathangn/oc-fin-elements/actions/workflows/ci.yml)
 [![Storybook](https://img.shields.io/badge/Storybook-%E2%80%94%20deploys%20from%20main-ff4785)](#storybook-on-github-pages)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -255,7 +255,7 @@ pnpm run storybook # component catalog with theme and language switchers
 `main` deploys Storybook to GitHub Pages through
 `.github/workflows/deploy-storybook.yml`, which lints, runs the tests and builds
 the static site before publishing. The site URL is the repository's Pages URL
-(`https://<owner>.github.io/fin-elements/`), available once the remote exists and
+(`https://jonathangn.github.io/oc-fin-elements/`), available once the remote exists and
 Pages is enabled:
 
 - **Settings → Pages → Source: GitHub Actions**
