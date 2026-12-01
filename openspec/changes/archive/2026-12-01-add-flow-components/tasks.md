@@ -44,6 +44,12 @@
 - [ ] 5.3 Revisión manual en Safari iOS y Chrome Android (autocompletado de SMS, pegado, toque en casillas, teclado numérico) y con un lector de pantalla (VoiceOver o NVDA) para OTP, lista y stepper; registrar el resultado en el PR y verificar que no queda ningún caso abierto o que se documenta como limitación conocida
 - [x] 5.4 Verificación final: ejecutar `pnpm run lint`, `pnpm run format:check`, `pnpm test`, `pnpm run build` y `pnpm run build-storybook`; verificar que todo termina en verde localmente y en GitHub Actions
 
+## Estado al archivar (2026-12-01)
+
+- Verificación automática en verde: `pnpm run lint`, `pnpm run format:check`, `pnpm test` (383 pruebas en 20 archivos), `pnpm run build`, `pnpm run build-storybook` y `openspec validate --strict`.
+- Se añadió la prueba de Backspace en `fin-otp-input` (escenario "Borrar"), que no estaba cubierta.
+- 5.3 queda **pendiente** como limitación conocida: la revisión manual en Safari iOS, Chrome Android y con lector de pantalla no se ha hecho. Hay que registrarla en el PR antes de publicar una versión.
+
 ## Workflow follow-up
 
 - Resumir lo entregado y las pruebas que lo cubren antes de archivar el cambio.
