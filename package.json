@@ -1,0 +1,149 @@
+{
+  "name": "fin-elements",
+  "version": "0.1.0",
+  "description": "Open source Web Components library for banking/fintech UI",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": true,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./bundle.js": "./dist/bundle.js",
+    "./open-cells": {
+      "import": "./dist/open-cells.js",
+      "default": "./dist/open-cells.js"
+    },
+    "./locales.json": "./dist/locales/locales.json",
+    "./fin-button": {
+      "import": "./dist/fin-button.js",
+      "default": "./dist/fin-button.js"
+    },
+    "./fin-input": {
+      "import": "./dist/fin-input.js",
+      "default": "./dist/fin-input.js"
+    },
+    "./fin-select": {
+      "import": "./dist/fin-select.js",
+      "default": "./dist/fin-select.js"
+    },
+    "./fin-alert": {
+      "import": "./dist/fin-alert.js",
+      "default": "./dist/fin-alert.js"
+    },
+    "./fin-amount-input": {
+      "import": "./dist/fin-amount-input.js",
+      "default": "./dist/fin-amount-input.js"
+    },
+    "./fin-account-card": {
+      "import": "./dist/fin-account-card.js",
+      "default": "./dist/fin-account-card.js"
+    },
+    "./fin-otp-input": {
+      "import": "./dist/fin-otp-input.js",
+      "default": "./dist/fin-otp-input.js"
+    },
+    "./fin-transaction-list": {
+      "import": "./dist/fin-transaction-list.js",
+      "default": "./dist/fin-transaction-list.js"
+    },
+    "./fin-stepper": {
+      "import": "./dist/fin-stepper.js",
+      "default": "./dist/fin-stepper.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:tokens": "sass src/styles/tokens.scss dist/tokens.css --no-source-map",
+    "build": "pnpm run build:tokens && pnpm run build:locales && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src tests scripts",
+    "lint:fix": "eslint src tests scripts --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky",
+    "build:manifest": "cem analyze --globs \"src/components/**/*.js\" --exclude \"src/**/*.test.js\" --exclude \"src/**/*.stories.js\" --outdir .",
+    "storybook": "pnpm run build:tokens && pnpm run build:manifest && storybook dev -p 6006",
+    "build-storybook": "pnpm run build:tokens && pnpm run build:manifest && storybook build",
+    "build:locales": "node scripts/build-locales.js",
+    "test:ci": "vitest run --browser.headless",
+    "prepublishOnly": "pnpm run lint && pnpm run test && pnpm run build",
+    "pack:check": "pnpm pack --dry-run"
+  },
+  "dependencies": {
+    "lit": "^3.2.1"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@custom-elements-manifest/analyzer": "0.11.0",
+    "@eslint/js": "^10.0.1",
+    "@open-cells/localize": "^1.2.0",
+    "@storybook/addon-a11y": "10.6.7",
+    "@storybook/web-components-vite": "10.6.7",
+    "@vitest/browser": "^5.1.0",
+    "@vitest/browser-playwright": "^5.1.0",
+    "@vitest/coverage-v8": "^5.1.0",
+    "axe-core": "^4.14.1",
+    "eslint": "^10.14.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-jsdoc": "^65.4.5",
+    "eslint-plugin-lit": "^2.3.1",
+    "eslint-plugin-wc": "^3.1.0",
+    "globals": "^17.14.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.0",
+    "playwright": "^1.65.0",
+    "prettier": "^3.9.10",
+    "sass": "^1.108.1",
+    "storybook": "10.6.7",
+    "vite": "^8.3.7",
+    "vitest": "^5.1.0"
+  },
+  "peerDependencies": {
+    "@open-cells/localize": "^1.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@open-cells/localize": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "lit",
+    "fintech",
+    "banking-ui",
+    "design-tokens",
+    "accessibility",
+    "open-cells"
+  ],
+  "author": "Jonathan G Nieto",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jonathangn/oc-fin-elements.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jonathangn/oc-fin-elements/issues"
+  },
+  "homepage": "https://github.com/jonathangn/oc-fin-elements#readme",
+  "customElements": "custom-elements.json"
+}

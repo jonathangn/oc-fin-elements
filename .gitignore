@@ -3,6 +3,10 @@ dist/
 storybook-static/
 coverage/
 .vite/
+.vitest/
+custom-elements.json
 *.log
 .DS_Store
 .env*
+.tmp-run/
+fin-elements-*.tgz

@@ -1,0 +1,8 @@
+@use 'primitives' as p;
+
+// Focus ring primitives
+$focus-ring-width: 2px;
+$focus-ring-offset: 2px;
+$focus-ring-style: solid;
+$focus-ring-color-light: p.$color-blue-600;
+$focus-ring-color-dark: p.$color-blue-500;

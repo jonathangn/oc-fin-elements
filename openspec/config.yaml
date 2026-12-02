@@ -5,6 +5,7 @@ context: |
   (montos, cuentas, movimientos, OTP, pasos de flujo). Es portafolio público de un desarrollador
   Front-end que se postula a un rol Cells (BBVA): cada cambio debe demostrar buenas prácticas
   reales, no demos desechables.
+  El paquete npm se llama `fin-elements` (el repo y la carpeta se llaman fin-elements).
   Consumidor principal: la app hermana ../cells-wallet (Open Cells). Los componentes deben
   funcionar sin framework, en cualquier página HTML y dentro de Open Cells.
 
@@ -17,7 +18,9 @@ context: |
     los componentes consumen solo custom properties (tematizables desde fuera).
   - Build: Vite en modo librería. Documentación: Storybook (web-components-vite).
   - Pruebas unitarias: Vitest (API compatible con Jest) en modo navegador o happy-dom,
-    con @open-wc/testing o utilidades equivalentes. Pruebas de interacción en Storybook opcionales.
+    con la API nativa de Vitest y APIs del DOM (@open-wc/testing no es compatible con Vitest).
+    Pruebas de interacción en Storybook opcionales.
+  - Gestor de paquetes: pnpm (lockfile `pnpm-lock.yaml`); todos los comandos usan `pnpm`.
   - Calidad: ESLint + Prettier, Conventional Commits.
   - CI: GitHub Actions (lint, test, build en cada PR; deploy de Storybook a GitHub Pages en main).
   - Flujo de ramas Gitflow: main (releases), develop (integración), feature/*, release/*, hotfix/*.
@@ -27,6 +30,21 @@ context: |
   - Accesibilidad WCAG 2.1 AA: roles/aria, navegación por teclado, foco visible, contraste.
   - Datos sensibles (número de cuenta, saldo) enmascarados por defecto.
   - Sin dependencias de runtime aparte de Lit.
+  - i18n desde el inicio: todo texto que renderiza un componente sale de mensajes por defecto
+    (es y en) sobrescribibles con la propiedad `messages` y con el idioma tomado de `<html lang>`.
+    Integración con Open Cells mediante un adaptador opcional (`fin-elements/open-cells`) que usa
+    @open-cells/localize como peerDependency opcional; el núcleo nunca depende de él. El texto que
+    llega por propiedad o slot lo traduce el consumidor.
+  - Temas claro y oscuro mediante tokens semánticos (`--fin-color-surface`, `--fin-color-text`, etc.)
+    que se reasignan por `[data-fin-theme]` y `prefers-color-scheme`; el consumidor puede sobrescribir
+    cualquier token (color, borde, radio, espaciado, tipografía) desde un ancestro.
+  - Todo control de formulario soporta label, hint, error, required, disabled e invalid con
+    `aria-describedby` y `aria-invalid`, mediante una base compartida; se envuelven elementos nativos
+    (`<select>`, `<input>`) dentro del Shadow DOM en lugar de reimplementarlos.
+  - Alcance de componentes: base (tokens, i18n, base de campos), primitivos que necesita la app
+    (button, input, select, alert), componentes de dominio (amount-input, account-card,
+    transaction-list, otp-input, stepper). Badge, toggle, textarea, checkbox, radio y chip son
+    opcionales; modales, tooltips, tablas y date pickers quedan fuera.
 
   Idioma: artefactos de OpenSpec en español; código, nombres de API, commits y README en inglés.
 
@@ -37,11 +55,12 @@ rules:
   specs:
     - Escribir escenarios en formato Given/When/Then (WHEN/THEN) verificables por pruebas automatizadas
     - Para cada componente especificar API pública (propiedades, atributos, eventos, slots, CSS parts) y comportamiento de accesibilidad
+    - Para cada componente especificar sus claves de mensajes i18n, estados de hint/error y su comportamiento en tema claro y oscuro
   design:
     - Justificar decisiones que se desvíen del stack obligatorio
   tasks:
     - Tareas de máximo 2 horas cada una
-    - Cada componente incluye tareas de pruebas unitarias y de story en Storybook
+    - Cada componente incluye tareas de pruebas unitarias y de story en Storybook (con variantes de error, hint y tema oscuro)
     - La última tarea de cada cambio verifica lint, pruebas y build en verde
 
 operations:

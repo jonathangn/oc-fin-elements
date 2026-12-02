@@ -1,0 +1,72 @@
+@use 'tokens/spacing' as s;
+@use 'tokens/typography' as t;
+@use 'tokens/shape' as sh;
+@use 'tokens/focus' as f;
+@use 'tokens/semantic-light' as light;
+@use 'tokens/semantic-dark' as dark;
+
+:root {
+  // Spacing
+  --fin-spacing-xs: #{s.$spacing-xs};
+  --fin-spacing-sm: #{s.$spacing-sm};
+  --fin-spacing-md: #{s.$spacing-md};
+  --fin-spacing-lg: #{s.$spacing-lg};
+  --fin-spacing-xl: #{s.$spacing-xl};
+  --fin-spacing-2xl: #{s.$spacing-2xl};
+
+  // Typography
+  --fin-font-family: #{t.$font-family-sans};
+  --fin-font-family-mono: #{t.$font-family-mono};
+
+  --fin-font-size-xs: #{t.$font-size-xs};
+  --fin-font-size-sm: #{t.$font-size-sm};
+  --fin-font-size-md: #{t.$font-size-md};
+  --fin-font-size-lg: #{t.$font-size-lg};
+  --fin-font-size-xl: #{t.$font-size-xl};
+  --fin-font-size-2xl: #{t.$font-size-2xl};
+  --fin-font-size-3xl: #{t.$font-size-3xl};
+
+  --fin-line-height-tight: #{t.$line-height-tight};
+  --fin-line-height-normal: #{t.$line-height-normal};
+  --fin-line-height-relaxed: #{t.$line-height-relaxed};
+
+  --fin-font-weight-regular: #{t.$font-weight-regular};
+  --fin-font-weight-medium: #{t.$font-weight-medium};
+  --fin-font-weight-semibold: #{t.$font-weight-semibold};
+  --fin-font-weight-bold: #{t.$font-weight-bold};
+
+  // Shape
+  --fin-border-radius-none: #{sh.$border-radius-none};
+  --fin-border-radius-sm: #{sh.$border-radius-sm};
+  --fin-border-radius-md: #{sh.$border-radius-md};
+  --fin-border-radius-lg: #{sh.$border-radius-lg};
+  --fin-border-radius-xl: #{sh.$border-radius-xl};
+  --fin-border-radius-full: #{sh.$border-radius-full};
+
+  --fin-border-width-none: #{sh.$border-width-none};
+  --fin-border-width-sm: #{sh.$border-width-sm};
+  --fin-border-width-md: #{sh.$border-width-md};
+
+  // Focus Ring
+  --fin-focus-ring-width: #{f.$focus-ring-width};
+  --fin-focus-ring-offset: #{f.$focus-ring-offset};
+  --fin-focus-ring-style: #{f.$focus-ring-style};
+}
+
+// Light theme by default and explicit [data-fin-theme="light"]
+:root,
+[data-fin-theme='light'] {
+  @include light.tokens;
+}
+
+// System dark theme when no explicit data-fin-theme is defined on :root
+@media (prefers-color-scheme: dark) {
+  :root:not([data-fin-theme]) {
+    @include dark.tokens;
+  }
+}
+
+// Explicit dark theme on root or any descendant container
+[data-fin-theme='dark'] {
+  @include dark.tokens;
+}
