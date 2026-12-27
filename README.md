@@ -49,13 +49,29 @@ with light and dark themes.
 
 ## Install
 
-```bash
-pnpm add fin-elements
-```
+fin-elements is not published to npm yet, so `pnpm add fin-elements` does not work.
+Build it from this repository and install the packed tarball, which contains
+exactly what the npm package will ship:
 
 ```bash
-npm install fin-elements
+git clone https://github.com/jonathangn/oc-fin-elements.git
+cd oc-fin-elements
+pnpm install
+pnpm run build
+pnpm pack            # writes fin-elements-<version>.tgz
 ```
+
+Then, in your project:
+
+```bash
+pnpm add ../oc-fin-elements/fin-elements-0.1.0.tgz
+```
+
+`npm install ../oc-fin-elements/fin-elements-0.1.0.tgz` works the same way. To
+follow the library while you change it, link the folder instead
+(`pnpm add link:../oc-fin-elements`) and rebuild after each change; this is how
+[cells-wallet](https://github.com/jonathangn/oc-cells-wallet) consumes it. The
+import paths below are the same either way.
 
 `lit` is the only runtime dependency. `@open-cells/localize` is an optional peer
 dependency, needed only if you activate the Open Cells adapter.
@@ -255,8 +271,8 @@ pnpm run storybook # component catalog with theme and language switchers
 `main` deploys Storybook to GitHub Pages through
 `.github/workflows/deploy-storybook.yml`, which lints, runs the tests and builds
 the static site before publishing. The site URL is the repository's Pages URL
-(`https://jonathangn.github.io/oc-fin-elements/`), available once the remote exists and
-Pages is enabled:
+(`https://jonathangn.github.io/oc-fin-elements/`). To deploy a fork, enable Pages
+first:
 
 - **Settings → Pages → Source: GitHub Actions**
 - Protect `main` and `develop`, since CI runs on pull requests into either branch.
