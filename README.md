@@ -3,7 +3,7 @@
 **Accessible banking Web Components, built to work anywhere — including inside a framework you don't control.**
 
 [![CI](https://github.com/jonathangn/oc-fin-elements/actions/workflows/ci.yml/badge.svg)](https://github.com/jonathangn/oc-fin-elements/actions/workflows/ci.yml)
-[![Storybook](https://img.shields.io/badge/Storybook-%E2%80%94%20deploys%20from%20main-ff4785)](#storybook-on-github-pages)
+[![Storybook](https://img.shields.io/badge/Storybook-live-ff4785)](https://jonathangn.github.io/oc-fin-elements/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ![fin-elements components in a wallet screen](docs/images/demo-light.png)
@@ -240,8 +240,8 @@ pnpm run build       # tokens, locales.json and the library bundle
 pnpm run build-storybook
 ```
 
-277 tests run in a real browser, because computed styles and Shadow DOM behaviour
-cannot be trusted in a simulated DOM. CI runs lint, formatting, tests, the
+The whole suite runs in a real browser, because computed styles and Shadow DOM
+behaviour cannot be trusted in a simulated DOM. CI runs lint, formatting, tests, the
 library build and the Storybook build on every pull request into `develop` or
 `main`.
 
@@ -256,26 +256,23 @@ pnpm run storybook # component catalog with theme and language switchers
 
 ## Documentation
 
-| Document                                                 | Contents                                                                             |
-| :------------------------------------------------------- | :----------------------------------------------------------------------------------- |
-| Storybook                                                | Component catalog with a11y checks; deploys to GitHub Pages from `main` (see below). |
-| [docs/component-template.md](docs/component-template.md) | How to add a component, including the field base.                                    |
-| [docs/i18n.md](docs/i18n.md)                             | Language resolution, overrides, plurals, custom resolvers.                           |
-| [docs/money-format.md](docs/money-format.md)             | Formatting, parsing rules and separator ambiguity.                                   |
-| [docs/date-format.md](docs/date-format.md)               | Calendar dates vs. dates with time, injectable clock.                                |
-| [docs/open-cells.md](docs/open-cells.md)                 | Using the library inside Open Cells.                                                 |
-| [CHANGELOG.md](CHANGELOG.md)                             | Release history.                                                                     |
+| Document                                                   | Contents                                                   |
+| :--------------------------------------------------------- | :--------------------------------------------------------- |
+| [Storybook](https://jonathangn.github.io/oc-fin-elements/) | Component catalog with a11y checks, deployed from `main`.  |
+| [docs/component-template.md](docs/component-template.md)   | How to add a component, including the field base.          |
+| [docs/i18n.md](docs/i18n.md)                               | Language resolution, overrides, plurals, custom resolvers. |
+| [docs/money-format.md](docs/money-format.md)               | Formatting, parsing rules and separator ambiguity.         |
+| [docs/date-format.md](docs/date-format.md)                 | Calendar dates vs. dates with time, injectable clock.      |
+| [docs/open-cells.md](docs/open-cells.md)                   | Using the library inside Open Cells.                       |
+| [CHANGELOG.md](CHANGELOG.md)                               | Release history.                                           |
 
 ## Storybook on GitHub Pages
 
 `main` deploys Storybook to GitHub Pages through
 `.github/workflows/deploy-storybook.yml`, which lints, runs the tests and builds
 the static site before publishing. The site URL is the repository's Pages URL
-(`https://jonathangn.github.io/oc-fin-elements/`). To deploy a fork, enable Pages
-first:
-
-- **Settings → Pages → Source: GitHub Actions**
-- Protect `main` and `develop`, since CI runs on pull requests into either branch.
+(`https://jonathangn.github.io/oc-fin-elements/`). To deploy a fork, set
+**Settings → Pages → Source** to **GitHub Actions**.
 
 The workflow needs no secrets: it uses the `GITHUB_TOKEN` with the `pages` and
 `id-token` permissions declared in the file, and asset URLs are relative so the
